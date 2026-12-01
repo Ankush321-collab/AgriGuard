@@ -19,7 +19,7 @@ from pathlib import Path
 # IMAGE_PATH = "Agentic/tseting/other_fruit_leaf/test2.png"
 # IMAGE_PATH = "Data/Health/Health (1).jpg"
     
-IMAGE_PATH = "Agentic/tseting/other_fruit_leaf/pinapple_dis.png"     # Strawberry Leaf (REJECT)
+IMAGE_PATH = "Agentic/tseting/other_fruit_leaf/strawbery2.png"     # Strawberry Leaf (REJECT)
 # ==============================================================================
 
 

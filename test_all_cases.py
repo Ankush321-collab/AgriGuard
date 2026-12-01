@@ -99,6 +99,7 @@ def main():
         ("Agentic/tseting/other_fruit_leaf/test2.png", "REJECT", "Yucca/Non-Apple"),
         ("Agentic/tseting/other_fruit_leaf/orange_dis.png", "REJECT", "Orange/Citrus"),
         ("Agentic/tseting/other_fruit_leaf/pinapple_dis.png", "REJECT", "Pineapple"),
+        ("Agentic/tseting/other_fruit_leaf/pears.png", "REJECT", "Pear/Pyrus"),
     ]
     for na_path, exp_decision, desc in non_apple_files:
         if os.path.exists(na_path):

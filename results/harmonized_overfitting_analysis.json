@@ -1,0 +1,72 @@
+[
+  {
+    "Model": "KNN",
+    "Train_Accuracy": 0.9999071149916403,
+    "Val_Accuracy": 0.6367771280051981,
+    "Test_Accuracy": 0.6428339291517712,
+    "Train_Macro_F1": 0.9995745076921031,
+    "Val_Macro_F1": 0.647140863516865,
+    "Test_Macro_F1": 0.6522513578790475,
+    "Overfitting_Gap_F1": 0.35243364417523815
+  },
+  {
+    "Model": "Logistic_Regression",
+    "Train_Accuracy": 0.8402377856214007,
+    "Val_Accuracy": 0.7199480181936322,
+    "Test_Accuracy": 0.709782255443614,
+    "Train_Macro_F1": 0.9112557193459787,
+    "Val_Macro_F1": 0.7419384044810861,
+    "Test_Macro_F1": 0.7039941177503397,
+    "Overfitting_Gap_F1": 0.16931731486489265
+  },
+  {
+    "Model": "Random_Forest",
+    "Train_Accuracy": 0.961174066505666,
+    "Val_Accuracy": 0.7940220922677063,
+    "Test_Accuracy": 0.7900552486187845,
+    "Train_Macro_F1": 0.9764760442752896,
+    "Val_Macro_F1": 0.8207793169490398,
+    "Test_Macro_F1": 0.8002400949300316,
+    "Overfitting_Gap_F1": 0.15569672732624973
+  },
+  {
+    "Model": "LightGBM",
+    "Train_Accuracy": 0.9999071149916403,
+    "Val_Accuracy": 0.8700454840805718,
+    "Test_Accuracy": 0.8631784205394866,
+    "Train_Macro_F1": 0.9995748407162485,
+    "Val_Macro_F1": 0.8663505674606196,
+    "Test_Macro_F1": 0.8520548559939483,
+    "Overfitting_Gap_F1": 0.1332242732556289
+  },
+  {
+    "Model": "SVM",
+    "Train_Accuracy": 0.698402377856214,
+    "Val_Accuracy": 0.6588693957115009,
+    "Test_Accuracy": 0.6516087097822555,
+    "Train_Macro_F1": 0.7446557424872788,
+    "Val_Macro_F1": 0.701352568353274,
+    "Test_Macro_F1": 0.6674111336109796,
+    "Overfitting_Gap_F1": 0.04330317413400486
+  },
+  {
+    "Model": "Voting_Ensemble",
+    "Train_Accuracy": 0.9999071149916403,
+    "Val_Accuracy": 0.8615984405458089,
+    "Test_Accuracy": 0.8495287617809555,
+    "Train_Macro_F1": 0.9995748407162485,
+    "Val_Macro_F1": 0.8606203760474676,
+    "Test_Macro_F1": 0.84188148112132,
+    "Overfitting_Gap_F1": 0.13895446466878092
+  },
+  {
+    "Model": "Stacking_Ensemble",
+    "Train_Accuracy": 0.9999071149916403,
+    "Val_Accuracy": 0.8745938921377517,
+    "Test_Accuracy": 0.859278518037049,
+    "Train_Macro_F1": 0.9995745076921031,
+    "Val_Macro_F1": 0.8737096922939972,
+    "Test_Macro_F1": 0.8490452987503652,
+    "Overfitting_Gap_F1": 0.1258648153981059
+  }
+]
