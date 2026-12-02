@@ -61,12 +61,12 @@
   },
   {
     "Model": "Stacking_Ensemble",
-    "Train_Accuracy": 1.0,
-    "Val_Accuracy": 0.8231070496083551,
-    "Test_Accuracy": 0.8104404567699837,
-    "Train_Macro_F1": 1.0,
-    "Val_Macro_F1": 0.8408393992243598,
-    "Test_Macro_F1": 0.7975707612310501,
-    "Overfitting_Gap_F1": 0.1591606007756402
+    "Train_Accuracy": 0.9998135024244685,
+    "Val_Accuracy": 0.8609660574412533,
+    "Test_Accuracy": 0.8528548123980424,
+    "Train_Macro_F1": 0.9999174716529977,
+    "Val_Macro_F1": 0.8857772701254396,
+    "Test_Macro_F1": 0.8403017175283619,
+    "Overfitting_Gap_F1": 0.1141402015275581
   }
 ]

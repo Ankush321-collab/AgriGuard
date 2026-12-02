@@ -11,27 +11,30 @@ from __future__ import annotations
 
 import os
 import json
+import time
 import urllib.request
 import urllib.error
+from pathlib import Path
 from typing import Any, Dict, List
 from src.agents.state import AgriGuardState
 
-import warnings
-
-try:
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        import google.generativeai as genai
-    GEMINI_AVAILABLE = True
-except ImportError:
-    GEMINI_AVAILABLE = False
+_KEY_COOLDOWN_UNTIL: Dict[str, float] = {}
+_GEM_LOCK_KEY_NAMES = (
+    "GEMINI_API_KEY",
+    "GEMINI_API_KEY_BACKUP_1",
+    "GEMINI_API_KEY_BACKUP_2",
+    "GEMINI_API_KEY_BACKUP_3",
+    "GEMINI_API_KEY_BACKUP1",
+    "GEMINI_API_KEY_BACKUP2",
+    "GEMINI_API_KEY_BACKUP3",
+)
 
 
 def _load_env_file() -> None:
     """Load variables from .env file without external dependencies."""
-    from pathlib import Path
-    env_file = Path(".env")
-    if not env_file.is_file():
+    candidates = [Path(".env"), Path(__file__).resolve().parents[3] / ".env"]
+    env_file = next((p for p in candidates if p.is_file()), None)
+    if env_file is None:
         return
     with open(env_file, "r", encoding="utf-8") as f:
         for line in f:
@@ -43,6 +46,71 @@ def _load_env_file() -> None:
             val = val.strip().strip("'\"")
             if key and key not in os.environ:
                 os.environ[key] = val
+
+
+def get_gemini_api_keys() -> List[str]:
+    """Return deduplicated primary and backup Gemini API keys in priority order."""
+    _load_env_file()
+    keys: List[str] = []
+    seen: set[str] = set()
+    for var_name in _GEM_LOCK_KEY_NAMES:
+        val = (os.getenv(var_name) or "").strip()
+        if val and val != "your_gemini_api_key_here" and val not in seen:
+            seen.add(val)
+            keys.append(val)
+    return keys
+
+
+def call_gemini_generate_content(
+    body: Dict[str, Any],
+    candidate_models: List[str],
+    timeout: int = 15,
+) -> Dict[str, Any] | None:
+    """Call Gemini generateContent across candidate models and primary/backup keys with 429 failover."""
+    keys = get_gemini_api_keys()
+    if not keys:
+        return None
+
+    now = time.monotonic()
+    # Order active keys first, cooling-down keys last so burst requests still recover if all cool down
+    ordered_keys = sorted(keys, key=lambda k: 0 if _KEY_COOLDOWN_UNTIL.get(k, 0.0) <= now else 1)
+    body_bytes = json.dumps(body).encode("utf-8")
+    dead_models: set[str] = set()
+
+    for attempt in range(2):
+        hit_rate_limit = False
+        for api_key in ordered_keys:
+            for model_name in candidate_models:
+                if model_name in dead_models:
+                    continue
+                url = (
+                    f"https://generativelanguage.googleapis.com/v1beta/models/"
+                    f"{model_name}:generateContent?key={api_key}"
+                )
+                req = urllib.request.Request(
+                    url, data=body_bytes, headers={"Content-Type": "application/json"}
+                )
+                try:
+                    with urllib.request.urlopen(req, timeout=timeout) as resp:
+                        return json.loads(resp.read().decode("utf-8"))
+                except urllib.error.HTTPError as exc:
+                    if exc.code == 404:
+                        dead_models.add(model_name)
+                        continue
+                    if exc.code in (429, 503):
+                        _KEY_COOLDOWN_UNTIL[api_key] = time.monotonic() + 30.0
+                        hit_rate_limit = True
+                        break  # immediately rotate to next backup key
+                    if exc.code in (401, 403):
+                        _KEY_COOLDOWN_UNTIL[api_key] = time.monotonic() + 300.0
+                        break  # invalid/restricted key -> rotate to next backup key
+                except Exception:
+                    continue
+        if not hit_rate_limit or attempt == 1:
+            break
+        time.sleep(1.5)
+
+    return None
 
 
 def run_llm_advisory_agent(state: AgriGuardState) -> AgriGuardState:
@@ -106,11 +174,8 @@ def run_llm_advisory_agent(state: AgriGuardState) -> AgriGuardState:
 {citations_list}
 """
 
-    _load_env_file()
-    gemini_key = os.getenv("GEMINI_API_KEY")
-
-    # 3. Optional LLM refinement: Only if API key is present and passes strict safety check
-    if gemini_key and gemini_key != "your_gemini_api_key_here":
+    # 3. Optional LLM refinement: Only if at least one API key is configured
+    if get_gemini_api_keys():
         prompt = f"""
         You are AgriGuard-ML's Senior Agricultural Extension Officer.
         Summarize the retrieved evidence for an apple orchard manager.
@@ -129,27 +194,21 @@ def run_llm_advisory_agent(state: AgriGuardState) -> AgriGuardState:
         """
 
         try:
-            for model_name in ["gemini-flash-lite-latest", "gemini-flash-latest", "gemini-2.5-flash-lite"]:
-                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={gemini_key}"
-                payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
-                req = urllib.request.Request(
-                    url, data=payload, headers={"Content-Type": "application/json"}
-                )
-                try:
-                    with urllib.request.urlopen(req, timeout=12) as resp:
-                        data = json.loads(resp.read().decode("utf-8"))
-                        text = data["candidates"][0]["content"]["parts"][0]["text"]
-
-                        # Safety Verification: Check schema and citations
-                        if ("http" in text or "Plantwise" in text or "IPM" in text) and len(text) > 100:
-                            return {
-                                **state,
-                                "final_advisory": text,
-                                "safety_validated": True,
-                                "execution_trace": trace,
-                            }
-                except Exception:
-                    continue
+            data = call_gemini_generate_content(
+                body={"contents": [{"parts": [{"text": prompt}]}]},
+                candidate_models=["gemini-flash-lite-latest", "gemini-flash-latest", "gemini-2.5-flash"],
+                timeout=12,
+            )
+            if data:
+                text = data["candidates"][0]["content"]["parts"][0]["text"]
+                # Safety Verification: Check schema and citations
+                if ("http" in text or "Plantwise" in text or "IPM" in text) and len(text) > 100:
+                    return {
+                        **state,
+                        "final_advisory": text,
+                        "safety_validated": True,
+                        "execution_trace": trace,
+                    }
         except Exception:
             pass
 

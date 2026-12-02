@@ -19,6 +19,10 @@ import urllib.request
 import joblib
 
 from src.agents.state import AgriGuardState
+from src.agents.agent8_llm_advisory.advisory_agent import (
+    call_gemini_generate_content,
+    get_gemini_api_keys,
+)
 
 _BINARY_MODEL_CACHE: dict[tuple[str, int], Any] = {}
 _VISION_RESULT_CACHE: dict[str, dict[str, Any]] = {}
@@ -34,7 +38,7 @@ def _load_binary_model(model_path: Path) -> Any:
     return _BINARY_MODEL_CACHE[key]
 
 
-def _verify_with_gemini_vision(img_path: str, gemini_key: str) -> dict[str, Any] | None:
+def _verify_with_gemini_vision(img_path: str, gemini_key: str | None = None) -> dict[str, Any] | None:
     """Verify leaf botanical species with Gemini Vision; returns parsed JSON or None on API failure."""
     path_obj = Path(img_path)
     img_bytes = path_obj.read_bytes()
@@ -67,29 +71,22 @@ def _verify_with_gemini_vision(img_path: str, gemini_key: str) -> dict[str, Any]
             "temperature": 0.0,
         },
     }
-    body_bytes = json.dumps(body).encode("utf-8")
-
     candidate_models = [
         "gemini-flash-lite-latest",
         "gemini-flash-latest",
         "gemini-2.5-flash",
     ]
 
-    for model_name in candidate_models:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={gemini_key}"
-        req = urllib.request.Request(
-            url, data=body_bytes, headers={"Content-Type": "application/json"}
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                parsed = json.loads(resp.read().decode("utf-8"))
-                result_text = parsed["candidates"][0]["content"]["parts"][0]["text"]
-                spec_data = json.loads(result_text)
-                if isinstance(spec_data, dict) and "is_apple_leaf" in spec_data:
-                    _VISION_RESULT_CACHE[img_hash] = spec_data
-                    return spec_data
-        except Exception:
-            continue
+    try:
+        parsed = call_gemini_generate_content(body, candidate_models, timeout=15)
+        if parsed:
+            result_text = parsed["candidates"][0]["content"]["parts"][0]["text"]
+            spec_data = json.loads(result_text)
+            if isinstance(spec_data, dict) and "is_apple_leaf" in spec_data:
+                _VISION_RESULT_CACHE[img_hash] = spec_data
+                return spec_data
+    except Exception:
+        pass
 
     return None
 
@@ -132,12 +129,8 @@ def run_apple_validator_agent(state: AgriGuardState) -> AgriGuardState:
 
     # 2. Stage 2: Gemini Vision botanical species confirmation
     # Catches unseen non-apple species (e.g., mango, banana, strawberry) across any angle/background
-    from src.agents.agent8_llm_advisory.advisory_agent import _load_env_file
-    _load_env_file()
-    gemini_key = os.getenv("GEMINI_API_KEY")
-
-    if gemini_key and gemini_key != "your_gemini_api_key_here" and img_path and Path(img_path).is_file():
-        spec_data = _verify_with_gemini_vision(str(img_path), gemini_key)
+    if get_gemini_api_keys() and img_path and Path(img_path).is_file():
+        spec_data = _verify_with_gemini_vision(str(img_path))
         if spec_data is not None:
             is_apple = bool(spec_data.get("is_apple_leaf", False))
             vision_conf = float(spec_data.get("confidence", 0.90))

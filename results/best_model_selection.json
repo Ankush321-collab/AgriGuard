@@ -1,11 +1,17 @@
 {
-  "best_model_name": "LightGBM",
+  "best_model_name": "Stacking_Ensemble",
   "selection_metric": "Validation-Macro-F1",
-  "validation_macro_f1": 0.8855,
-  "test_macro_f1": 0.8396,
-  "test_accuracy": 0.8551,
-  "is_ensemble": false,
+  "validation_macro_f1": 0.8858,
+  "test_macro_f1": 0.8403,
+  "test_accuracy": 0.8529,
+  "is_ensemble": true,
   "all_ranked_models": [
+    {
+      "Model": "Stacking_Ensemble",
+      "Validation-Macro-F1": 0.8858,
+      "Macro-F1": 0.8403,
+      "Accuracy": 0.8529
+    },
     {
       "Model": "LightGBM",
       "Validation-Macro-F1": 0.8855,
@@ -17,12 +23,6 @@
       "Validation-Macro-F1": 0.8819,
       "Macro-F1": 0.8402,
       "Accuracy": 0.8538
-    },
-    {
-      "Model": "Stacking_Ensemble",
-      "Validation-Macro-F1": 0.8408,
-      "Macro-F1": 0.7976,
-      "Accuracy": 0.8104
     },
     {
       "Model": "Random_Forest",

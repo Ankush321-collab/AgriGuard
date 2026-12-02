@@ -40,6 +40,16 @@ def run_severity_agent(state: AgriGuardState) -> AgriGuardState:
         leaf_mask = cv2.inRange(
             hsv, np.array([12, 25, 25], dtype=np.uint8), np.array([98, 255, 255], dtype=np.uint8)
         )
+    else:
+        leaf_mask = leaf_mask.copy()
+
+    # Fill strictly internal enclosed holes (e.g. bright white powdery mildew or pitch-black necrosis
+    # surrounded by green foliage) without expanding into external bright backgrounds.
+    contours, hierarchy = cv2.findContours(leaf_mask, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
+    if hierarchy is not None:
+        for i, hier in enumerate(hierarchy[0]):
+            if hier[3] != -1 and cv2.contourArea(contours[i]) <= 8000:
+                cv2.drawContours(leaf_mask, contours, i, 255, thickness=cv2.FILLED)
 
     total_leaf_pixels = int(cv2.countNonZero(leaf_mask))
     if total_leaf_pixels < 200:
@@ -111,8 +121,9 @@ def run_severity_agent(state: AgriGuardState) -> AgriGuardState:
         tier = f"Severe / Stage 3 ({lesion_pct:.1f}% foliar coverage)"
 
     note = (
-        f"Visible foliar lesion coverage is {lesion_pct:.1f}% ({tier}). "
-        f"Localized leaf lesions represent foliar infection density, not whole-tree yield loss."
+        f"Rule-based estimate of visible lesion-like pixel coverage is {lesion_pct:.1f}% ({tier}) "
+        f"via OpenCV HSV heuristics (unvalidated against pathologist lesion masks; represents "
+        f"visible foliar area rather than whole-tree yield loss)."
     )
 
     return {
@@ -121,7 +132,7 @@ def run_severity_agent(state: AgriGuardState) -> AgriGuardState:
         "severity_tier": tier,
         "lesion_mask": cleaned_lesions,
         "segmentation_reliable": True,
-        "severity_status": "QUANTIFIED",
+        "severity_status": "RULE_BASED_ESTIMATE",
         "severity_note": note,
         "execution_trace": trace,
     }

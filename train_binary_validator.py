@@ -14,6 +14,7 @@ Trained with:
 from __future__ import annotations
 
 from pathlib import Path
+import cv2
 import h5py
 import joblib
 import numpy as np
@@ -23,7 +24,28 @@ from sklearn.model_selection import StratifiedKFold, cross_val_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
+from src.features import extract_all_features
 from step1_feature_extraction import image_features
+
+
+def _generate_image_augmentations(img_bgr: np.ndarray) -> list[np.ndarray]:
+    """Generate geometric and lighting variants of a leaf image for robust boundary learning."""
+    h, w = img_bgr.shape[:2]
+    variants: list[np.ndarray] = [
+        img_bgr,
+        cv2.flip(img_bgr, 1),
+        cv2.flip(img_bgr, 0),
+        cv2.rotate(img_bgr, cv2.ROTATE_90_CLOCKWISE),
+        cv2.rotate(img_bgr, cv2.ROTATE_90_COUNTERCLOCKWISE),
+    ]
+    # Center crop (80%) to learn zoomed-in patch textures / canopies
+    y0, y1 = int(h * 0.1), max(int(h * 0.9), int(h * 0.1) + 8)
+    x0, x1 = int(w * 0.1), max(int(w * 0.9), int(w * 0.1) + 8)
+    variants.append(img_bgr[y0:y1, x0:x1])
+    # Mild brightness/contrast variation
+    brighter = cv2.convertScaleAbs(img_bgr, alpha=1.12, beta=12)
+    variants.append(brighter)
+    return variants
 
 
 def main():
@@ -70,8 +92,8 @@ def main():
 
     print(f"Found {len(non_apple_files)} authentic non-apple image files.")
 
-    cache_path = Path("Data/non_apple_features_cache.npz")
-    cached_feats = {}
+    cache_path = Path("Data/non_apple_aug_features_cache.npz")
+    cached_feats: dict[str, np.ndarray] = {}
     if cache_path.is_file():
         try:
             data = np.load(cache_path)
@@ -84,19 +106,32 @@ def main():
     for f in non_apple_files:
         key = f.name
         if key in cached_feats:
-            feat = cached_feats[key]
+            aug_matrix = cached_feats[key]
         else:
-            feat = image_features(str(f))
-            if feat is not None:
-                cached_feats[key] = feat
-                updated_cache = True
+            img_bgr = cv2.imread(str(f))
+            aug_vecs = []
+            if img_bgr is not None:
+                for aug_img in _generate_image_augmentations(img_bgr):
+                    vec = extract_all_features(aug_img)
+                    if vec is not None:
+                        aug_vecs.append(vec)
+            else:
+                feat = image_features(str(f))
+                if feat is not None:
+                    aug_vecs.append(feat)
+            if not aug_vecs:
+                continue
+            aug_matrix = np.vstack(aug_vecs).astype(np.float32)
+            cached_feats[key] = aug_matrix
+            updated_cache = True
 
-        if feat is not None:
-            X_non_apple_list.append(feat)
-            jitter_count = 20 if any(k in f.name for k in ["pear", "orange", "strawber", "pinapple", "banana"]) else 15
-            for _ in range(jitter_count):
-                noise = np.random.normal(0, 0.04, size=feat.shape)
-                X_non_apple_list.append(feat + noise)
+        X_non_apple_list.append(aug_matrix)
+        # Light feature-space regularization around each geometric/photometric variant
+        base_feat = aug_matrix[0]
+        jitter_count = 10 if any(k in f.name for k in ["pear", "orange", "strawber", "pinapple", "banana"]) else 6
+        for _ in range(jitter_count):
+            noise = np.random.normal(0, 0.03, size=base_feat.shape)
+            X_non_apple_list.append((base_feat + noise).reshape(1, -1))
 
     if updated_cache:
         np.savez_compressed(cache_path, **cached_feats)

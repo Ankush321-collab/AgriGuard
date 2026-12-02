@@ -7,7 +7,7 @@
     },
     "best_cv_f1_macro": 0.6281508456161634,
     "tune_time_seconds": 6.562455100007355,
-    "fit_time_seconds": 0.0490527999936603
+    "fit_time_seconds": 0.0566926000174135
   },
   "SVM": {
     "best_params": {
@@ -16,7 +16,7 @@
     },
     "best_cv_f1_macro": 0.5267150353066091,
     "tune_time_seconds": 129.3339016999962,
-    "fit_time_seconds": 485.71108229999663
+    "fit_time_seconds": 467.75694850002765
   },
   "LightGBM": {
     "best_params": {
@@ -28,7 +28,7 @@
     },
     "best_cv_f1_macro": 0.8355128919720806,
     "tune_time_seconds": 543.6243108999915,
-    "fit_time_seconds": 63.89391579999938
+    "fit_time_seconds": 60.57977959999698
   },
   "Random_Forest": {
     "best_params": {
@@ -40,6 +40,6 @@
     },
     "best_cv_f1_macro": 0.7938392598164145,
     "tune_time_seconds": 42.446340299997246,
-    "fit_time_seconds": 6.265202599999611
+    "fit_time_seconds": 7.436342800006969
   }
 }

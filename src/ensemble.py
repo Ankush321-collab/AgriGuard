@@ -18,6 +18,7 @@ from typing import Any, Dict
 import joblib
 import numpy as np
 import pandas as pd
+from sklearn.base import clone
 from sklearn.ensemble import StackingClassifier, VotingClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
@@ -55,14 +56,21 @@ def build_and_train_ensembles(
     t_voting = time.perf_counter() - t0
     print(f"  Soft Voting assembled in {t_voting:.2f}s", flush=True)
 
-    # 2. Stacking Ensemble with LogisticRegression meta-model using cv=3 on fast/regularized base models
-    print("\n[Ensemble 2/2] Training Stacking Classifier (Meta-Learner: LogisticRegression)...", flush=True)
+    # 2. Out-of-fold Stacking Ensemble (cv=3) over cloned base models to prevent train-memorization leakage
+    # (Excludes calibrated RBF SVM from inner 3x5 CV to keep training runtime practical while preventing KNN cv="prefit" bias)
+    print("\n[Ensemble 2/2] Training Stacking Classifier (Out-of-Fold cv=3, Meta-Learner: LogisticRegression)...", flush=True)
     t0 = time.perf_counter()
+    stacking_estimators = [
+        ("KNN", clone(base_models["KNN"])),
+        ("LightGBM", clone(base_models["LightGBM"])),
+        ("Random_Forest", clone(base_models["Random_Forest"])),
+    ]
     stacking_ensemble = StackingClassifier(
-        estimators=estimators,
+        estimators=stacking_estimators,
         final_estimator=LogisticRegression(max_iter=1000, C=0.5, random_state=42),
-        cv="prefit",
+        cv=3,
         stack_method="predict_proba",
+        n_jobs=-1,
     )
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")

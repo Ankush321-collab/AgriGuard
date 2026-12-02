@@ -55,18 +55,36 @@ def rejection_terminal_node(state: AgriGuardState) -> AgriGuardState:
 
 def review_terminal_node(state: AgriGuardState) -> AgriGuardState:
     """Generate explicit expert agronomy review notice when validation or prediction is marginal."""
-    reason = state.get("policy_reason", "Verification evidence is marginal or unavailable.")
-    action = state.get("suggested_action", "Consult an agricultural extension specialist.")
+    is_uncertain_dx = bool(state.get("is_uncertain_prediction", False))
+    if is_uncertain_dx and state.get("policy_decision") == "PASS":
+        disease = state.get("disease_name", "Unknown")
+        conf_pct = state.get("disease_confidence", 0.0) * 100.0
+        reason = (
+            f"Low diagnostic confidence ({conf_pct:.1f}% < 50.0% threshold for tentative '{disease}'). "
+            "Visual evidence is ambiguous across apple foliar pathologies."
+        )
+        action = (
+            "Capture a closer, evenly lit macro photo of representative lesions "
+            "and consult an agronomist before applying sprays."
+        )
+        decision = "REVIEW"
+    else:
+        reason = state.get("policy_reason", "Verification evidence is marginal or unavailable.")
+        action = state.get("suggested_action", "Consult an agricultural extension specialist.")
+        decision = state.get("policy_decision", "REVIEW")
 
     notice = f"""
 [AgriGuard-ML: Pipeline Result - REVIEW REQUIRED]
 * Status: REVIEW (Uncertain Species or Marginal Diagnostic Confidence)
 * Reason: {reason}
-* Critical Safety Warning: AgriGuard-ML abstains from providing chemical spray guidance when verification evidence is incomplete.
+* Critical Safety Warning: AgriGuard-ML abstains from providing chemical spray guidance when verification evidence is incomplete or diagnostic confidence is below 50%.
 * Recommended Action: {action} Submit physical leaf samples or clear macro photos to your local university extension office.
 """
     return {
         **state,
+        "policy_decision": decision,
+        "policy_reason": reason,
+        "suggested_action": action,
         "final_advisory": notice,
         "safety_validated": True,
     }
@@ -94,6 +112,13 @@ def route_policy_decision(state: AgriGuardState) -> str:
     if decision == "REVIEW":
         return "review_terminal_node"
     return "rejection_terminal_node"
+
+
+def route_disease_confidence(state: AgriGuardState) -> str:
+    """Withhold spray advisory and route to expert review when diagnostic confidence < 50%."""
+    if state.get("is_uncertain_prediction", False):
+        return "review_terminal_node"
+    return "rag_node"
 
 
 def build_orchestrator_graph():
@@ -147,9 +172,16 @@ def build_orchestrator_graph():
         },
     )
 
-    # Linear diagnosis and advisory edges
+    # Diagnosis confidence gate: withhold chemical advisory when is_uncertain_prediction is True
     workflow.add_edge("severity_node", "disease_classifier_node")
-    workflow.add_edge("disease_classifier_node", "rag_node")
+    workflow.add_conditional_edges(
+        "disease_classifier_node",
+        route_disease_confidence,
+        {
+            "rag_node": "rag_node",
+            "review_terminal_node": "review_terminal_node",
+        },
+    )
     workflow.add_edge("rag_node", "llm_advisory_node")
     workflow.add_edge("llm_advisory_node", END)
     workflow.add_edge("rejection_terminal_node", END)
@@ -199,6 +231,8 @@ def run_pipeline(image_path: str) -> AgriGuardState:
 
     s = run_severity_agent(s)
     s = run_disease_classifier(s)
+    if route_disease_confidence(s) == "review_terminal_node":
+        return review_terminal_node(s)
     s = run_rag_retrieval_agent(s)
     s = run_llm_advisory_agent(s)
     return s
