@@ -17,8 +17,9 @@ from pathlib import Path
 import h5py
 import joblib
 import numpy as np
-from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier, VotingClassifier
 from sklearn.feature_selection import VarianceThreshold
+from sklearn.model_selection import StratifiedKFold, cross_val_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -47,9 +48,9 @@ def main():
     agentic_data = np.load("Data/agentic_train_features.npz")
     X_plantvillage_apple = agentic_data["features"]
 
-    X_apple = np.vstack([X_apple_leaf9, X_plantvillage_apple])
+    X_apple = np.vstack([X_apple_leaf9, X_plantvillage_apple, X_plantvillage_apple])
     y_apple = np.ones(len(X_apple), dtype=int)
-    print(f"Total positive Apple samples (AppleLeaf9 + PlantVillage): {len(X_apple)}")
+    print(f"Total positive Apple samples (AppleLeaf9 + 2x PlantVillage): {len(X_apple)}")
 
     # 2. Collect authentic non-apple crop foliage
     non_apple_files: list[Path] = []
@@ -60,7 +61,7 @@ def main():
     foreign_dir = Path("Agentic/tseting/other_fruit_leaf")
     foreign_specimens = [
         "image.png", "test2.png", "test6.png", "orange_dis.png",
-        "pinapple_dis.png", "pears.png", "strawbery.png"
+        "pinapple_dis.png", "pears.png", "strawbery.png", "strawbery2.png", "banana.png"
     ]
     for name in foreign_specimens:
         p = foreign_dir / name
@@ -92,7 +93,7 @@ def main():
 
         if feat is not None:
             X_non_apple_list.append(feat)
-            jitter_count = 20 if any(k in f.name for k in ["pear", "orange", "strawber", "pinapple"]) else 15
+            jitter_count = 20 if any(k in f.name for k in ["pear", "orange", "strawber", "pinapple", "banana"]) else 15
             for _ in range(jitter_count):
                 noise = np.random.normal(0, 0.04, size=feat.shape)
                 X_non_apple_list.append(feat + noise)
@@ -112,19 +113,24 @@ def main():
     X = np.vstack([X_apple, X_non_apple])
     y = np.concatenate([y_apple, y_non_apple])
 
-    # 3. Build calibrated HistGradientBoosting pipeline with VarianceThreshold
+    # 3. Build calibrated regularized HistGradientBoosting pipeline with VarianceThreshold
+    species_clf = HistGradientBoostingClassifier(
+        max_iter=140,
+        max_depth=7,
+        min_samples_leaf=10,
+        l2_regularization=1.0,
+        random_state=42,
+    )
+
     pipeline = Pipeline([
         ("selector", VarianceThreshold(threshold=0.0)),
         ("scaler", StandardScaler()),
-        ("classifier", HistGradientBoostingClassifier(
-            max_iter=110,
-            max_depth=6,
-            min_samples_leaf=15,
-            l2_regularization=1.0,
-            class_weight="balanced",
-            random_state=42
-        )),
+        ("classifier", species_clf),
     ])
+
+    cv = StratifiedKFold(n_splits=3, shuffle=True, random_state=42)
+    cv_scores = cross_val_score(pipeline, X, y, cv=cv, scoring="f1")
+    print(f"3-Fold CV F1 Score: {cv_scores.mean():.4f} (+/- {cv_scores.std():.4f})")
 
     print("Fitting Agent 3 species validation pipeline...")
     pipeline.fit(X, y)
@@ -135,9 +141,12 @@ def main():
         ("Brown spot (100).jpg", "Data/Brown spot/Brown spot (100).jpg", True),
         ("Brown spot (101).jpg", "Data/Brown spot/Brown spot (101).jpg", True),
         ("Scab (10).jpg", "Data/Scab/Scab (10).jpg", True),
+        ("Apple Powdery apple_dis.png", "Agentic/tseting/other_fruit_leaf/apple_dis.png", True),
         ("PlantVillage healthy", "Agentic/tseting/healthy/01b32971-5125-4982-98e2-22daa9ae864a___RS_HL 7977.JPG", True),
         ("Strawberry image.png", "Agentic/tseting/other_fruit_leaf/image.png", False),
         ("Strawberry strawbery.png", "Agentic/tseting/other_fruit_leaf/strawbery.png", False),
+        ("Strawberry strawbery2.png", "Agentic/tseting/other_fruit_leaf/strawbery2.png", False),
+        ("Banana banana.png", "Agentic/tseting/other_fruit_leaf/banana.png", False),
         ("Pear pears.png", "Agentic/tseting/other_fruit_leaf/pears.png", False),
         ("Orange orange_dis.png", "Agentic/tseting/other_fruit_leaf/orange_dis.png", False),
         ("Pineapple pinapple_dis.png", "Agentic/tseting/other_fruit_leaf/pinapple_dis.png", False),

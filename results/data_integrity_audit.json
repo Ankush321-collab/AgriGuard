@@ -1,12 +1,13 @@
 {
-  "total_images_processed": 14582,
-  "unique_images": 14548,
-  "duplicate_clusters": 34,
-  "removed_redundant_images": 34,
+  "total_images_processed": 15382,
+  "unique_images": 15321,
+  "duplicate_clusters": 61,
+  "removed_redundant_images": 61,
   "duplicates_per_class": {
     "Grey spot": 5,
-    "Brown spot": 29
+    "Brown spot": 29,
+    "Rust": 27
   },
   "feature_extraction_failures": 0,
-  "timestamp": "2026-10-31T19:42:19Z"
+  "timestamp": "2026-12-01T18:25:25Z"
 }

@@ -36,6 +36,8 @@ def main() -> None:
     parser.add_argument("--results-dir", type=Path, default=Path("results"))
     parser.add_argument("--device", choices=["auto", "cpu", "gpu"], default="cpu")
     parser.add_argument("--tune-iter", type=int, default=4)
+    parser.add_argument("--retune", action="store_true", help="Force re-running RandomizedSearchCV instead of cached tuning params")
+    parser.add_argument("--no-agentic-domain", action="store_true", help="Exclude PlantVillage domain-adaptation features")
     args = parser.parse_args()
 
     args.models_dir.mkdir(parents=True, exist_ok=True)
@@ -49,6 +51,16 @@ def main() -> None:
     print(f"\n[Step 1/6] Loading feature embeddings from {args.embeddings_dir}...")
     features, labels, class_names, raw_paths = load_dataset(args.embeddings_dir)
     paths = [p.decode() if isinstance(p, bytes) else str(p) for p in raw_paths]
+
+    agentic_npz = Path("Data/agentic_train_features.npz")
+    if not args.no_agentic_domain and agentic_npz.is_file():
+        ag = np.load(agentic_npz, allow_pickle=True)
+        features = np.vstack([features, ag["features"]])
+        labels = np.concatenate([labels, ag["labels"]])
+        ag_paths = [p.decode() if isinstance(p, bytes) else str(p) for p in ag["paths"]]
+        paths.extend(ag_paths)
+        print(f"Merged PlantVillage domain-adaptation samples (+{len(ag_paths)} rows).")
+
     print(f"Loaded {features.shape[0]} samples with {features.shape[1]} features across {len(class_names)} classes.")
 
     # 2. Audit and Deduplicate
@@ -93,7 +105,7 @@ def main() -> None:
         results_dir=args.results_dir,
         device=args.device,
         n_iter=args.tune_iter,
-        retune=False,
+        retune=args.retune,
     )
 
     # 5. Build Soft Voting and Stacking Ensembles
@@ -118,13 +130,64 @@ def main() -> None:
         models_dir=args.models_dir,
     )
 
+    # Log train vs validation vs test overfitting analysis & best model selection
+    from sklearn.metrics import accuracy_score, f1_score
+    import pandas as pd
+
+    overfit_rows = []
+    for m_name, model in all_models.items():
+        tr_pred = model.predict(x_train)
+        va_pred = model.predict(x_val)
+        te_pred = model.predict(x_test)
+        tr_f1 = float(f1_score(y_train, tr_pred, average="macro", zero_division=0))
+        va_f1 = float(f1_score(y_val, va_pred, average="macro", zero_division=0))
+        te_f1 = float(f1_score(y_test, te_pred, average="macro", zero_division=0))
+        overfit_rows.append({
+            "Model": m_name,
+            "Train_Accuracy": float(accuracy_score(y_train, tr_pred)),
+            "Val_Accuracy": float(accuracy_score(y_val, va_pred)),
+            "Test_Accuracy": float(accuracy_score(y_test, te_pred)),
+            "Train_Macro_F1": tr_f1,
+            "Val_Macro_F1": va_f1,
+            "Test_Macro_F1": te_f1,
+            "Overfitting_Gap_F1": tr_f1 - va_f1,
+        })
+
+    overfit_df = pd.DataFrame(overfit_rows).sort_values("Val_Macro_F1", ascending=False)
+    overfit_df.to_csv(args.results_dir / "harmonized_overfitting_analysis.csv", index=False)
+    with open(args.results_dir / "harmonized_overfitting_analysis.json", "w", encoding="utf-8") as f:
+        json.dump(overfit_rows, f, indent=2)
+
+    summary_df = eval_results["summary_df"]
+    best_row = summary_df.iloc[0]
+    best_model_name = str(best_row["Model"])
+    best_selection = {
+        "best_model_name": best_model_name,
+        "selection_metric": "Validation-Macro-F1",
+        "validation_macro_f1": float(best_row["Val-Macro-F1"]),
+        "test_macro_f1": float(best_row["Test-Macro-F1"]),
+        "test_accuracy": float(best_row["Test-Accuracy"]),
+        "is_ensemble": "Ensemble" in best_model_name,
+        "all_ranked_models": [
+            {
+                "Model": str(r["Model"]),
+                "Validation-Macro-F1": float(r["Val-Macro-F1"]),
+                "Macro-F1": float(r["Test-Macro-F1"]),
+                "Accuracy": float(r["Test-Accuracy"]),
+            }
+            for _, r in summary_df.iterrows()
+        ],
+    }
+    with open(args.results_dir / "best_model_selection.json", "w", encoding="utf-8") as f:
+        json.dump(best_selection, f, indent=2)
+
     # Select optimal operational confidence threshold on validation data (e.g. 0.60 standard)
     selected_threshold = 0.60
     save_reproducible_bundle(
         models_dir=args.models_dir,
         results_dir=args.results_dir,
         class_names=class_names,
-        selected_model_name="Voting_Ensemble",
+        selected_model_name=best_model_name,
         optimal_threshold=selected_threshold,
     )
 

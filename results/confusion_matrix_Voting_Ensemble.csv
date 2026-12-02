@@ -1,10 +1,10 @@
 ,Alternaria leaf spot,Brown spot,Frogeye leaf spot,Grey spot,Healthy,Mosaic,Powdery mildew,Rust,Scab
-Alternaria leaf spot,64,3,0,5,0,1,0,3,7
-Brown spot,0,69,0,2,0,2,1,1,2
-Frogeye leaf spot,0,0,499,0,0,0,16,8,114
-Grey spot,11,0,0,53,0,1,2,0,0
-Healthy,0,0,3,0,70,0,1,9,20
-Mosaic,3,0,0,0,1,65,0,2,3
-Powdery mildew,0,0,19,0,0,0,191,2,24
-Rust,0,0,29,0,3,0,2,477,40
-Scab,0,0,74,0,10,0,12,33,953
+Alternaria leaf spot,65,3,1,7,0,0,0,4,3
+Brown spot,0,69,0,2,0,1,1,4,0
+Frogeye leaf spot,1,0,558,0,0,0,14,11,93
+Grey spot,11,1,0,53,0,1,0,1,0
+Healthy,0,0,3,0,112,0,1,9,18
+Mosaic,6,1,0,3,1,61,0,0,2
+Powdery mildew,0,0,24,0,1,0,182,1,29
+Rust,1,2,26,0,7,0,2,532,15
+Scab,0,0,88,0,22,0,13,14,985

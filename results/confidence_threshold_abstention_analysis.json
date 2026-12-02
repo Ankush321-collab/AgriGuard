@@ -3,131 +3,131 @@
     "val_sweep": [
       {
         "threshold": 0.0,
-        "accepted_samples": 1455,
+        "accepted_samples": 1532,
         "abstain_samples": 0,
         "abstain_rate_pct": 0.0,
         "coverage_pct": 100.0,
-        "accuracy_on_accepted": 0.6351,
-        "macro_f1_on_accepted": 0.6227
+        "accuracy_on_accepted": 0.6612,
+        "macro_f1_on_accepted": 0.675
       },
       {
         "threshold": 0.5,
-        "accepted_samples": 1343,
-        "abstain_samples": 112,
-        "abstain_rate_pct": 7.7,
-        "coverage_pct": 92.3,
-        "accuracy_on_accepted": 0.6597,
-        "macro_f1_on_accepted": 0.6494
+        "accepted_samples": 1336,
+        "abstain_samples": 196,
+        "abstain_rate_pct": 12.79,
+        "coverage_pct": 87.21,
+        "accuracy_on_accepted": 0.6894,
+        "macro_f1_on_accepted": 0.7064
       },
       {
         "threshold": 0.6,
-        "accepted_samples": 1340,
-        "abstain_samples": 115,
-        "abstain_rate_pct": 7.9,
-        "coverage_pct": 92.1,
-        "accuracy_on_accepted": 0.6597,
-        "macro_f1_on_accepted": 0.6466
+        "accepted_samples": 963,
+        "abstain_samples": 569,
+        "abstain_rate_pct": 37.14,
+        "coverage_pct": 62.86,
+        "accuracy_on_accepted": 0.7643,
+        "macro_f1_on_accepted": 0.7904
       },
       {
         "threshold": 0.7,
-        "accepted_samples": 649,
-        "abstain_samples": 806,
-        "abstain_rate_pct": 55.4,
-        "coverage_pct": 44.6,
-        "accuracy_on_accepted": 0.792,
-        "macro_f1_on_accepted": 0.7589
+        "accepted_samples": 927,
+        "abstain_samples": 605,
+        "abstain_rate_pct": 39.49,
+        "coverage_pct": 60.51,
+        "accuracy_on_accepted": 0.7616,
+        "macro_f1_on_accepted": 0.7976
       },
       {
         "threshold": 0.8,
-        "accepted_samples": 632,
-        "abstain_samples": 823,
-        "abstain_rate_pct": 56.56,
-        "coverage_pct": 43.44,
-        "accuracy_on_accepted": 0.788,
-        "macro_f1_on_accepted": 0.737
+        "accepted_samples": 588,
+        "abstain_samples": 944,
+        "abstain_rate_pct": 61.62,
+        "coverage_pct": 38.38,
+        "accuracy_on_accepted": 0.8248,
+        "macro_f1_on_accepted": 0.8455
       },
       {
         "threshold": 0.9,
-        "accepted_samples": 600,
-        "abstain_samples": 855,
-        "abstain_rate_pct": 58.76,
-        "coverage_pct": 41.24,
-        "accuracy_on_accepted": 0.78,
-        "macro_f1_on_accepted": 0.7335
+        "accepted_samples": 293,
+        "abstain_samples": 1239,
+        "abstain_rate_pct": 80.87,
+        "coverage_pct": 19.13,
+        "accuracy_on_accepted": 0.8874,
+        "macro_f1_on_accepted": 0.8991
       },
       {
         "threshold": 0.95,
-        "accepted_samples": 583,
-        "abstain_samples": 872,
-        "abstain_rate_pct": 59.93,
-        "coverage_pct": 40.07,
-        "accuracy_on_accepted": 0.7753,
-        "macro_f1_on_accepted": 0.7307
+        "accepted_samples": 283,
+        "abstain_samples": 1249,
+        "abstain_rate_pct": 81.53,
+        "coverage_pct": 18.47,
+        "accuracy_on_accepted": 0.8834,
+        "macro_f1_on_accepted": 0.8971
       }
     ],
     "test_sweep": [
       {
         "threshold": 0.0,
-        "accepted_samples": 2910,
+        "accepted_samples": 3065,
         "abstain_samples": 0,
         "abstain_rate_pct": 0.0,
         "coverage_pct": 100.0,
-        "accuracy_on_accepted": 0.6419,
-        "macro_f1_on_accepted": 0.6424
+        "accuracy_on_accepted": 0.6228,
+        "macro_f1_on_accepted": 0.6227
       },
       {
         "threshold": 0.5,
-        "accepted_samples": 2692,
-        "abstain_samples": 218,
-        "abstain_rate_pct": 7.49,
-        "coverage_pct": 92.51,
-        "accuracy_on_accepted": 0.6616,
-        "macro_f1_on_accepted": 0.6612
+        "accepted_samples": 2677,
+        "abstain_samples": 388,
+        "abstain_rate_pct": 12.66,
+        "coverage_pct": 87.34,
+        "accuracy_on_accepted": 0.6601,
+        "macro_f1_on_accepted": 0.6735
       },
       {
         "threshold": 0.6,
-        "accepted_samples": 2683,
-        "abstain_samples": 227,
-        "abstain_rate_pct": 7.8,
-        "coverage_pct": 92.2,
-        "accuracy_on_accepted": 0.6627,
-        "macro_f1_on_accepted": 0.6611
+        "accepted_samples": 1912,
+        "abstain_samples": 1153,
+        "abstain_rate_pct": 37.62,
+        "coverage_pct": 62.38,
+        "accuracy_on_accepted": 0.7317,
+        "macro_f1_on_accepted": 0.7207
       },
       {
         "threshold": 0.7,
-        "accepted_samples": 1388,
-        "abstain_samples": 1522,
-        "abstain_rate_pct": 52.3,
-        "coverage_pct": 47.7,
-        "accuracy_on_accepted": 0.8055,
-        "macro_f1_on_accepted": 0.7797
+        "accepted_samples": 1842,
+        "abstain_samples": 1223,
+        "abstain_rate_pct": 39.9,
+        "coverage_pct": 60.1,
+        "accuracy_on_accepted": 0.7313,
+        "macro_f1_on_accepted": 0.7201
       },
       {
         "threshold": 0.8,
-        "accepted_samples": 1368,
-        "abstain_samples": 1542,
-        "abstain_rate_pct": 52.99,
-        "coverage_pct": 47.01,
-        "accuracy_on_accepted": 0.8041,
-        "macro_f1_on_accepted": 0.7792
+        "accepted_samples": 1157,
+        "abstain_samples": 1908,
+        "abstain_rate_pct": 62.25,
+        "coverage_pct": 37.75,
+        "accuracy_on_accepted": 0.8124,
+        "macro_f1_on_accepted": 0.8015
       },
       {
         "threshold": 0.9,
-        "accepted_samples": 1292,
-        "abstain_samples": 1618,
-        "abstain_rate_pct": 55.6,
-        "coverage_pct": 44.4,
-        "accuracy_on_accepted": 0.7949,
-        "macro_f1_on_accepted": 0.768
+        "accepted_samples": 542,
+        "abstain_samples": 2523,
+        "abstain_rate_pct": 82.32,
+        "coverage_pct": 17.68,
+        "accuracy_on_accepted": 0.8745,
+        "macro_f1_on_accepted": 0.8567
       },
       {
         "threshold": 0.95,
-        "accepted_samples": 1263,
-        "abstain_samples": 1647,
-        "abstain_rate_pct": 56.6,
-        "coverage_pct": 43.4,
-        "accuracy_on_accepted": 0.791,
-        "macro_f1_on_accepted": 0.7657
+        "accepted_samples": 527,
+        "abstain_samples": 2538,
+        "abstain_rate_pct": 82.81,
+        "coverage_pct": 17.19,
+        "accuracy_on_accepted": 0.871,
+        "macro_f1_on_accepted": 0.8549
       }
     ]
   },
@@ -135,131 +135,131 @@
     "val_sweep": [
       {
         "threshold": 0.0,
-        "accepted_samples": 1455,
+        "accepted_samples": 1532,
         "abstain_samples": 0,
         "abstain_rate_pct": 0.0,
         "coverage_pct": 100.0,
-        "accuracy_on_accepted": 0.723,
-        "macro_f1_on_accepted": 0.7439
+        "accuracy_on_accepted": 0.748,
+        "macro_f1_on_accepted": 0.7648
       },
       {
         "threshold": 0.5,
-        "accepted_samples": 1256,
-        "abstain_samples": 199,
-        "abstain_rate_pct": 13.68,
-        "coverage_pct": 86.32,
-        "accuracy_on_accepted": 0.7691,
-        "macro_f1_on_accepted": 0.8007
+        "accepted_samples": 1297,
+        "abstain_samples": 235,
+        "abstain_rate_pct": 15.34,
+        "coverage_pct": 84.66,
+        "accuracy_on_accepted": 0.8042,
+        "macro_f1_on_accepted": 0.8493
       },
       {
         "threshold": 0.6,
-        "accepted_samples": 1001,
-        "abstain_samples": 454,
-        "abstain_rate_pct": 31.2,
-        "coverage_pct": 68.8,
-        "accuracy_on_accepted": 0.8192,
-        "macro_f1_on_accepted": 0.8311
+        "accepted_samples": 1081,
+        "abstain_samples": 451,
+        "abstain_rate_pct": 29.44,
+        "coverage_pct": 70.56,
+        "accuracy_on_accepted": 0.8501,
+        "macro_f1_on_accepted": 0.8922
       },
       {
         "threshold": 0.7,
-        "accepted_samples": 783,
-        "abstain_samples": 672,
-        "abstain_rate_pct": 46.19,
-        "coverage_pct": 53.81,
-        "accuracy_on_accepted": 0.8621,
-        "macro_f1_on_accepted": 0.8674
+        "accepted_samples": 877,
+        "abstain_samples": 655,
+        "abstain_rate_pct": 42.75,
+        "coverage_pct": 57.25,
+        "accuracy_on_accepted": 0.9008,
+        "macro_f1_on_accepted": 0.9303
       },
       {
         "threshold": 0.8,
-        "accepted_samples": 499,
-        "abstain_samples": 956,
-        "abstain_rate_pct": 65.7,
-        "coverage_pct": 34.3,
-        "accuracy_on_accepted": 0.9238,
-        "macro_f1_on_accepted": 0.9012
+        "accepted_samples": 641,
+        "abstain_samples": 891,
+        "abstain_rate_pct": 58.16,
+        "coverage_pct": 41.84,
+        "accuracy_on_accepted": 0.9314,
+        "macro_f1_on_accepted": 0.9431
       },
       {
         "threshold": 0.9,
-        "accepted_samples": 227,
-        "abstain_samples": 1228,
-        "abstain_rate_pct": 84.4,
-        "coverage_pct": 15.6,
-        "accuracy_on_accepted": 0.9736,
-        "macro_f1_on_accepted": 0.9741
+        "accepted_samples": 318,
+        "abstain_samples": 1214,
+        "abstain_rate_pct": 79.24,
+        "coverage_pct": 20.76,
+        "accuracy_on_accepted": 0.9591,
+        "macro_f1_on_accepted": 0.9705
       },
       {
         "threshold": 0.95,
-        "accepted_samples": 86,
-        "abstain_samples": 1369,
-        "abstain_rate_pct": 94.09,
-        "coverage_pct": 5.91,
-        "accuracy_on_accepted": 1.0,
-        "macro_f1_on_accepted": 1.0
+        "accepted_samples": 152,
+        "abstain_samples": 1380,
+        "abstain_rate_pct": 90.08,
+        "coverage_pct": 9.92,
+        "accuracy_on_accepted": 0.9934,
+        "macro_f1_on_accepted": 0.9905
       }
     ],
     "test_sweep": [
       {
         "threshold": 0.0,
-        "accepted_samples": 2910,
+        "accepted_samples": 3065,
         "abstain_samples": 0,
         "abstain_rate_pct": 0.0,
         "coverage_pct": 100.0,
-        "accuracy_on_accepted": 0.7076,
-        "macro_f1_on_accepted": 0.7117
+        "accuracy_on_accepted": 0.7308,
+        "macro_f1_on_accepted": 0.7369
       },
       {
         "threshold": 0.5,
-        "accepted_samples": 2452,
-        "abstain_samples": 458,
-        "abstain_rate_pct": 15.74,
-        "coverage_pct": 84.26,
-        "accuracy_on_accepted": 0.759,
-        "macro_f1_on_accepted": 0.776
+        "accepted_samples": 2567,
+        "abstain_samples": 498,
+        "abstain_rate_pct": 16.25,
+        "coverage_pct": 83.75,
+        "accuracy_on_accepted": 0.7908,
+        "macro_f1_on_accepted": 0.81
       },
       {
         "threshold": 0.6,
-        "accepted_samples": 1956,
-        "abstain_samples": 954,
-        "abstain_rate_pct": 32.78,
-        "coverage_pct": 67.22,
-        "accuracy_on_accepted": 0.8113,
-        "macro_f1_on_accepted": 0.8189
+        "accepted_samples": 2140,
+        "abstain_samples": 925,
+        "abstain_rate_pct": 30.18,
+        "coverage_pct": 69.82,
+        "accuracy_on_accepted": 0.8252,
+        "macro_f1_on_accepted": 0.8343
       },
       {
         "threshold": 0.7,
-        "accepted_samples": 1498,
-        "abstain_samples": 1412,
-        "abstain_rate_pct": 48.52,
-        "coverage_pct": 51.48,
-        "accuracy_on_accepted": 0.8598,
-        "macro_f1_on_accepted": 0.8529
+        "accepted_samples": 1701,
+        "abstain_samples": 1364,
+        "abstain_rate_pct": 44.5,
+        "coverage_pct": 55.5,
+        "accuracy_on_accepted": 0.8718,
+        "macro_f1_on_accepted": 0.8788
       },
       {
         "threshold": 0.8,
-        "accepted_samples": 1033,
-        "abstain_samples": 1877,
-        "abstain_rate_pct": 64.5,
-        "coverage_pct": 35.5,
-        "accuracy_on_accepted": 0.908,
-        "macro_f1_on_accepted": 0.8953
+        "accepted_samples": 1209,
+        "abstain_samples": 1856,
+        "abstain_rate_pct": 60.55,
+        "coverage_pct": 39.45,
+        "accuracy_on_accepted": 0.9181,
+        "macro_f1_on_accepted": 0.9204
       },
       {
         "threshold": 0.9,
-        "accepted_samples": 463,
-        "abstain_samples": 2447,
-        "abstain_rate_pct": 84.09,
-        "coverage_pct": 15.91,
-        "accuracy_on_accepted": 0.9546,
-        "macro_f1_on_accepted": 0.9507
+        "accepted_samples": 608,
+        "abstain_samples": 2457,
+        "abstain_rate_pct": 80.16,
+        "coverage_pct": 19.84,
+        "accuracy_on_accepted": 0.9556,
+        "macro_f1_on_accepted": 0.9439
       },
       {
         "threshold": 0.95,
-        "accepted_samples": 193,
-        "abstain_samples": 2717,
-        "abstain_rate_pct": 93.37,
-        "coverage_pct": 6.63,
-        "accuracy_on_accepted": 0.9741,
-        "macro_f1_on_accepted": 0.9536
+        "accepted_samples": 272,
+        "abstain_samples": 2793,
+        "abstain_rate_pct": 91.13,
+        "coverage_pct": 8.87,
+        "accuracy_on_accepted": 0.9743,
+        "macro_f1_on_accepted": 0.9527
       }
     ]
   },
@@ -267,131 +267,131 @@
     "val_sweep": [
       {
         "threshold": 0.0,
-        "accepted_samples": 1455,
+        "accepted_samples": 1532,
         "abstain_samples": 0,
         "abstain_rate_pct": 0.0,
         "coverage_pct": 100.0,
-        "accuracy_on_accepted": 0.8584,
-        "macro_f1_on_accepted": 0.8522
+        "accuracy_on_accepted": 0.8603,
+        "macro_f1_on_accepted": 0.8855
       },
       {
         "threshold": 0.5,
-        "accepted_samples": 1444,
-        "abstain_samples": 11,
-        "abstain_rate_pct": 0.76,
-        "coverage_pct": 99.24,
-        "accuracy_on_accepted": 0.8622,
-        "macro_f1_on_accepted": 0.8596
+        "accepted_samples": 1465,
+        "abstain_samples": 67,
+        "abstain_rate_pct": 4.37,
+        "coverage_pct": 95.63,
+        "accuracy_on_accepted": 0.8812,
+        "macro_f1_on_accepted": 0.9151
       },
       {
         "threshold": 0.6,
-        "accepted_samples": 1405,
-        "abstain_samples": 50,
-        "abstain_rate_pct": 3.44,
-        "coverage_pct": 96.56,
-        "accuracy_on_accepted": 0.8719,
-        "macro_f1_on_accepted": 0.8699
+        "accepted_samples": 1358,
+        "abstain_samples": 174,
+        "abstain_rate_pct": 11.36,
+        "coverage_pct": 88.64,
+        "accuracy_on_accepted": 0.9102,
+        "macro_f1_on_accepted": 0.9366
       },
       {
         "threshold": 0.7,
-        "accepted_samples": 1375,
-        "abstain_samples": 80,
-        "abstain_rate_pct": 5.5,
-        "coverage_pct": 94.5,
-        "accuracy_on_accepted": 0.8778,
-        "macro_f1_on_accepted": 0.8728
+        "accepted_samples": 1254,
+        "abstain_samples": 278,
+        "abstain_rate_pct": 18.15,
+        "coverage_pct": 81.85,
+        "accuracy_on_accepted": 0.9298,
+        "macro_f1_on_accepted": 0.9477
       },
       {
         "threshold": 0.8,
-        "accepted_samples": 1327,
-        "abstain_samples": 128,
-        "abstain_rate_pct": 8.8,
-        "coverage_pct": 91.2,
-        "accuracy_on_accepted": 0.8892,
-        "macro_f1_on_accepted": 0.8844
+        "accepted_samples": 1098,
+        "abstain_samples": 434,
+        "abstain_rate_pct": 28.33,
+        "coverage_pct": 71.67,
+        "accuracy_on_accepted": 0.9517,
+        "macro_f1_on_accepted": 0.9601
       },
       {
         "threshold": 0.9,
-        "accepted_samples": 1260,
-        "abstain_samples": 195,
-        "abstain_rate_pct": 13.4,
-        "coverage_pct": 86.6,
-        "accuracy_on_accepted": 0.9103,
-        "macro_f1_on_accepted": 0.9058
+        "accepted_samples": 908,
+        "abstain_samples": 624,
+        "abstain_rate_pct": 40.73,
+        "coverage_pct": 59.27,
+        "accuracy_on_accepted": 0.978,
+        "macro_f1_on_accepted": 0.9807
       },
       {
         "threshold": 0.95,
-        "accepted_samples": 1174,
-        "abstain_samples": 281,
-        "abstain_rate_pct": 19.31,
-        "coverage_pct": 80.69,
-        "accuracy_on_accepted": 0.931,
-        "macro_f1_on_accepted": 0.9204
+        "accepted_samples": 740,
+        "abstain_samples": 792,
+        "abstain_rate_pct": 51.7,
+        "coverage_pct": 48.3,
+        "accuracy_on_accepted": 0.9932,
+        "macro_f1_on_accepted": 0.9928
       }
     ],
     "test_sweep": [
       {
         "threshold": 0.0,
-        "accepted_samples": 2910,
+        "accepted_samples": 3065,
         "abstain_samples": 0,
         "abstain_rate_pct": 0.0,
         "coverage_pct": 100.0,
-        "accuracy_on_accepted": 0.8622,
-        "macro_f1_on_accepted": 0.8518
+        "accuracy_on_accepted": 0.8551,
+        "macro_f1_on_accepted": 0.8396
       },
       {
         "threshold": 0.5,
-        "accepted_samples": 2897,
-        "abstain_samples": 13,
-        "abstain_rate_pct": 0.45,
-        "coverage_pct": 99.55,
-        "accuracy_on_accepted": 0.8647,
-        "macro_f1_on_accepted": 0.8545
+        "accepted_samples": 2931,
+        "abstain_samples": 134,
+        "abstain_rate_pct": 4.37,
+        "coverage_pct": 95.63,
+        "accuracy_on_accepted": 0.8714,
+        "macro_f1_on_accepted": 0.8645
       },
       {
         "threshold": 0.6,
-        "accepted_samples": 2822,
-        "abstain_samples": 88,
-        "abstain_rate_pct": 3.02,
-        "coverage_pct": 96.98,
-        "accuracy_on_accepted": 0.8742,
-        "macro_f1_on_accepted": 0.8643
+        "accepted_samples": 2706,
+        "abstain_samples": 359,
+        "abstain_rate_pct": 11.71,
+        "coverage_pct": 88.29,
+        "accuracy_on_accepted": 0.8999,
+        "macro_f1_on_accepted": 0.8904
       },
       {
         "threshold": 0.7,
-        "accepted_samples": 2733,
-        "abstain_samples": 177,
-        "abstain_rate_pct": 6.08,
-        "coverage_pct": 93.92,
-        "accuracy_on_accepted": 0.8866,
-        "macro_f1_on_accepted": 0.8782
+        "accepted_samples": 2483,
+        "abstain_samples": 582,
+        "abstain_rate_pct": 18.99,
+        "coverage_pct": 81.01,
+        "accuracy_on_accepted": 0.9219,
+        "macro_f1_on_accepted": 0.9111
       },
       {
         "threshold": 0.8,
-        "accepted_samples": 2647,
-        "abstain_samples": 263,
-        "abstain_rate_pct": 9.04,
-        "coverage_pct": 90.96,
-        "accuracy_on_accepted": 0.898,
-        "macro_f1_on_accepted": 0.8898
+        "accepted_samples": 2198,
+        "abstain_samples": 867,
+        "abstain_rate_pct": 28.29,
+        "coverage_pct": 71.71,
+        "accuracy_on_accepted": 0.9481,
+        "macro_f1_on_accepted": 0.9386
       },
       {
         "threshold": 0.9,
-        "accepted_samples": 2519,
-        "abstain_samples": 391,
-        "abstain_rate_pct": 13.44,
-        "coverage_pct": 86.56,
-        "accuracy_on_accepted": 0.9119,
-        "macro_f1_on_accepted": 0.9018
+        "accepted_samples": 1788,
+        "abstain_samples": 1277,
+        "abstain_rate_pct": 41.66,
+        "coverage_pct": 58.34,
+        "accuracy_on_accepted": 0.9732,
+        "macro_f1_on_accepted": 0.968
       },
       {
         "threshold": 0.95,
-        "accepted_samples": 2394,
-        "abstain_samples": 516,
-        "abstain_rate_pct": 17.73,
-        "coverage_pct": 82.27,
-        "accuracy_on_accepted": 0.9265,
-        "macro_f1_on_accepted": 0.9135
+        "accepted_samples": 1401,
+        "abstain_samples": 1664,
+        "abstain_rate_pct": 54.29,
+        "coverage_pct": 45.71,
+        "accuracy_on_accepted": 0.9836,
+        "macro_f1_on_accepted": 0.9802
       }
     ]
   },
@@ -399,64 +399,64 @@
     "val_sweep": [
       {
         "threshold": 0.0,
-        "accepted_samples": 1455,
+        "accepted_samples": 1532,
         "abstain_samples": 0,
         "abstain_rate_pct": 0.0,
         "coverage_pct": 100.0,
-        "accuracy_on_accepted": 0.7938,
-        "macro_f1_on_accepted": 0.8039
+        "accuracy_on_accepted": 0.7977,
+        "macro_f1_on_accepted": 0.8316
       },
       {
         "threshold": 0.5,
-        "accepted_samples": 879,
-        "abstain_samples": 576,
-        "abstain_rate_pct": 39.59,
-        "coverage_pct": 60.41,
-        "accuracy_on_accepted": 0.9215,
-        "macro_f1_on_accepted": 0.9356
+        "accepted_samples": 954,
+        "abstain_samples": 578,
+        "abstain_rate_pct": 37.73,
+        "coverage_pct": 62.27,
+        "accuracy_on_accepted": 0.9182,
+        "macro_f1_on_accepted": 0.9435
       },
       {
         "threshold": 0.6,
-        "accepted_samples": 608,
-        "abstain_samples": 847,
-        "abstain_rate_pct": 58.21,
-        "coverage_pct": 41.79,
-        "accuracy_on_accepted": 0.9638,
-        "macro_f1_on_accepted": 0.9757
+        "accepted_samples": 639,
+        "abstain_samples": 893,
+        "abstain_rate_pct": 58.29,
+        "coverage_pct": 41.71,
+        "accuracy_on_accepted": 0.9593,
+        "macro_f1_on_accepted": 0.9709
       },
       {
         "threshold": 0.7,
-        "accepted_samples": 349,
-        "abstain_samples": 1106,
-        "abstain_rate_pct": 76.01,
-        "coverage_pct": 23.99,
-        "accuracy_on_accepted": 0.9799,
-        "macro_f1_on_accepted": 0.9898
+        "accepted_samples": 375,
+        "abstain_samples": 1157,
+        "abstain_rate_pct": 75.52,
+        "coverage_pct": 24.48,
+        "accuracy_on_accepted": 0.9787,
+        "macro_f1_on_accepted": 0.9873
       },
       {
         "threshold": 0.8,
-        "accepted_samples": 154,
-        "abstain_samples": 1301,
-        "abstain_rate_pct": 89.42,
-        "coverage_pct": 10.58,
+        "accepted_samples": 169,
+        "abstain_samples": 1363,
+        "abstain_rate_pct": 88.97,
+        "coverage_pct": 11.03,
         "accuracy_on_accepted": 1.0,
         "macro_f1_on_accepted": 1.0
       },
       {
         "threshold": 0.9,
-        "accepted_samples": 46,
-        "abstain_samples": 1409,
-        "abstain_rate_pct": 96.84,
-        "coverage_pct": 3.16,
+        "accepted_samples": 42,
+        "abstain_samples": 1490,
+        "abstain_rate_pct": 97.26,
+        "coverage_pct": 2.74,
         "accuracy_on_accepted": 1.0,
         "macro_f1_on_accepted": 1.0
       },
       {
         "threshold": 0.95,
-        "accepted_samples": 22,
-        "abstain_samples": 1433,
-        "abstain_rate_pct": 98.49,
-        "coverage_pct": 1.51,
+        "accepted_samples": 19,
+        "abstain_samples": 1513,
+        "abstain_rate_pct": 98.76,
+        "coverage_pct": 1.24,
         "accuracy_on_accepted": 1.0,
         "macro_f1_on_accepted": 1.0
       }
@@ -464,64 +464,64 @@
     "test_sweep": [
       {
         "threshold": 0.0,
-        "accepted_samples": 2910,
+        "accepted_samples": 3065,
         "abstain_samples": 0,
         "abstain_rate_pct": 0.0,
         "coverage_pct": 100.0,
-        "accuracy_on_accepted": 0.788,
-        "macro_f1_on_accepted": 0.7993
+        "accuracy_on_accepted": 0.783,
+        "macro_f1_on_accepted": 0.7892
       },
       {
         "threshold": 0.5,
-        "accepted_samples": 1786,
-        "abstain_samples": 1124,
-        "abstain_rate_pct": 38.63,
-        "coverage_pct": 61.37,
-        "accuracy_on_accepted": 0.9194,
-        "macro_f1_on_accepted": 0.9337
+        "accepted_samples": 1828,
+        "abstain_samples": 1237,
+        "abstain_rate_pct": 40.36,
+        "coverage_pct": 59.64,
+        "accuracy_on_accepted": 0.9185,
+        "macro_f1_on_accepted": 0.9386
       },
       {
         "threshold": 0.6,
-        "accepted_samples": 1224,
-        "abstain_samples": 1686,
-        "abstain_rate_pct": 57.94,
-        "coverage_pct": 42.06,
-        "accuracy_on_accepted": 0.9477,
-        "macro_f1_on_accepted": 0.9569
+        "accepted_samples": 1243,
+        "abstain_samples": 1822,
+        "abstain_rate_pct": 59.45,
+        "coverage_pct": 40.55,
+        "accuracy_on_accepted": 0.9558,
+        "macro_f1_on_accepted": 0.9658
       },
       {
         "threshold": 0.7,
-        "accepted_samples": 721,
-        "abstain_samples": 2189,
-        "abstain_rate_pct": 75.22,
-        "coverage_pct": 24.78,
-        "accuracy_on_accepted": 0.9736,
-        "macro_f1_on_accepted": 0.9747
+        "accepted_samples": 679,
+        "abstain_samples": 2386,
+        "abstain_rate_pct": 77.85,
+        "coverage_pct": 22.15,
+        "accuracy_on_accepted": 0.9735,
+        "macro_f1_on_accepted": 0.9768
       },
       {
         "threshold": 0.8,
-        "accepted_samples": 333,
-        "abstain_samples": 2577,
-        "abstain_rate_pct": 88.56,
-        "coverage_pct": 11.44,
-        "accuracy_on_accepted": 0.991,
-        "macro_f1_on_accepted": 0.9756
+        "accepted_samples": 304,
+        "abstain_samples": 2761,
+        "abstain_rate_pct": 90.08,
+        "coverage_pct": 9.92,
+        "accuracy_on_accepted": 0.9901,
+        "macro_f1_on_accepted": 0.9538
       },
       {
         "threshold": 0.9,
-        "accepted_samples": 90,
-        "abstain_samples": 2820,
-        "abstain_rate_pct": 96.91,
-        "coverage_pct": 3.09,
+        "accepted_samples": 74,
+        "abstain_samples": 2991,
+        "abstain_rate_pct": 97.59,
+        "coverage_pct": 2.41,
         "accuracy_on_accepted": 1.0,
         "macro_f1_on_accepted": 1.0
       },
       {
         "threshold": 0.95,
-        "accepted_samples": 46,
-        "abstain_samples": 2864,
-        "abstain_rate_pct": 98.42,
-        "coverage_pct": 1.58,
+        "accepted_samples": 44,
+        "abstain_samples": 3021,
+        "abstain_rate_pct": 98.56,
+        "coverage_pct": 1.44,
         "accuracy_on_accepted": 1.0,
         "macro_f1_on_accepted": 1.0
       }
@@ -531,131 +531,131 @@
     "val_sweep": [
       {
         "threshold": 0.0,
-        "accepted_samples": 1455,
+        "accepted_samples": 1532,
         "abstain_samples": 0,
         "abstain_rate_pct": 0.0,
         "coverage_pct": 100.0,
-        "accuracy_on_accepted": 0.7086,
-        "macro_f1_on_accepted": 0.7249
+        "accuracy_on_accepted": 0.7265,
+        "macro_f1_on_accepted": 0.7182
       },
       {
         "threshold": 0.5,
-        "accepted_samples": 1374,
-        "abstain_samples": 81,
-        "abstain_rate_pct": 5.57,
-        "coverage_pct": 94.43,
-        "accuracy_on_accepted": 0.7293,
-        "macro_f1_on_accepted": 0.7388
+        "accepted_samples": 1453,
+        "abstain_samples": 79,
+        "abstain_rate_pct": 5.16,
+        "coverage_pct": 94.84,
+        "accuracy_on_accepted": 0.7385,
+        "macro_f1_on_accepted": 0.7302
       },
       {
         "threshold": 0.6,
-        "accepted_samples": 1173,
-        "abstain_samples": 282,
-        "abstain_rate_pct": 19.38,
-        "coverage_pct": 80.62,
-        "accuracy_on_accepted": 0.7579,
-        "macro_f1_on_accepted": 0.7533
+        "accepted_samples": 1287,
+        "abstain_samples": 245,
+        "abstain_rate_pct": 15.99,
+        "coverage_pct": 84.01,
+        "accuracy_on_accepted": 0.7669,
+        "macro_f1_on_accepted": 0.7528
       },
       {
         "threshold": 0.7,
-        "accepted_samples": 978,
-        "abstain_samples": 477,
-        "abstain_rate_pct": 32.78,
-        "coverage_pct": 67.22,
-        "accuracy_on_accepted": 0.7843,
-        "macro_f1_on_accepted": 0.7716
+        "accepted_samples": 1073,
+        "abstain_samples": 459,
+        "abstain_rate_pct": 29.96,
+        "coverage_pct": 70.04,
+        "accuracy_on_accepted": 0.7978,
+        "macro_f1_on_accepted": 0.7822
       },
       {
         "threshold": 0.8,
-        "accepted_samples": 802,
-        "abstain_samples": 653,
-        "abstain_rate_pct": 44.88,
-        "coverage_pct": 55.12,
-        "accuracy_on_accepted": 0.8167,
-        "macro_f1_on_accepted": 0.7989
+        "accepted_samples": 896,
+        "abstain_samples": 636,
+        "abstain_rate_pct": 41.51,
+        "coverage_pct": 58.49,
+        "accuracy_on_accepted": 0.8214,
+        "macro_f1_on_accepted": 0.8001
       },
       {
         "threshold": 0.9,
-        "accepted_samples": 585,
-        "abstain_samples": 870,
-        "abstain_rate_pct": 59.79,
-        "coverage_pct": 40.21,
-        "accuracy_on_accepted": 0.8376,
-        "macro_f1_on_accepted": 0.8121
+        "accepted_samples": 659,
+        "abstain_samples": 873,
+        "abstain_rate_pct": 56.98,
+        "coverage_pct": 43.02,
+        "accuracy_on_accepted": 0.8498,
+        "macro_f1_on_accepted": 0.8307
       },
       {
         "threshold": 0.95,
-        "accepted_samples": 445,
-        "abstain_samples": 1010,
-        "abstain_rate_pct": 69.42,
-        "coverage_pct": 30.58,
-        "accuracy_on_accepted": 0.8472,
-        "macro_f1_on_accepted": 0.8297
+        "accepted_samples": 501,
+        "abstain_samples": 1031,
+        "abstain_rate_pct": 67.3,
+        "coverage_pct": 32.7,
+        "accuracy_on_accepted": 0.8603,
+        "macro_f1_on_accepted": 0.8447
       }
     ],
     "test_sweep": [
       {
         "threshold": 0.0,
-        "accepted_samples": 2910,
+        "accepted_samples": 3065,
         "abstain_samples": 0,
         "abstain_rate_pct": 0.0,
         "coverage_pct": 100.0,
-        "accuracy_on_accepted": 0.7144,
-        "macro_f1_on_accepted": 0.7114
+        "accuracy_on_accepted": 0.7064,
+        "macro_f1_on_accepted": 0.7005
       },
       {
         "threshold": 0.5,
-        "accepted_samples": 2744,
-        "abstain_samples": 166,
-        "abstain_rate_pct": 5.7,
-        "coverage_pct": 94.3,
-        "accuracy_on_accepted": 0.7325,
-        "macro_f1_on_accepted": 0.7295
+        "accepted_samples": 2878,
+        "abstain_samples": 187,
+        "abstain_rate_pct": 6.1,
+        "coverage_pct": 93.9,
+        "accuracy_on_accepted": 0.721,
+        "macro_f1_on_accepted": 0.7116
       },
       {
         "threshold": 0.6,
-        "accepted_samples": 2376,
-        "abstain_samples": 534,
-        "abstain_rate_pct": 18.35,
-        "coverage_pct": 81.65,
-        "accuracy_on_accepted": 0.7677,
-        "macro_f1_on_accepted": 0.7515
+        "accepted_samples": 2497,
+        "abstain_samples": 568,
+        "abstain_rate_pct": 18.53,
+        "coverage_pct": 81.47,
+        "accuracy_on_accepted": 0.7589,
+        "macro_f1_on_accepted": 0.7424
       },
       {
         "threshold": 0.7,
-        "accepted_samples": 2046,
-        "abstain_samples": 864,
-        "abstain_rate_pct": 29.69,
-        "coverage_pct": 70.31,
-        "accuracy_on_accepted": 0.7962,
-        "macro_f1_on_accepted": 0.7784
+        "accepted_samples": 2113,
+        "abstain_samples": 952,
+        "abstain_rate_pct": 31.06,
+        "coverage_pct": 68.94,
+        "accuracy_on_accepted": 0.7832,
+        "macro_f1_on_accepted": 0.7634
       },
       {
         "threshold": 0.8,
-        "accepted_samples": 1659,
-        "abstain_samples": 1251,
-        "abstain_rate_pct": 42.99,
-        "coverage_pct": 57.01,
-        "accuracy_on_accepted": 0.821,
-        "macro_f1_on_accepted": 0.7983
+        "accepted_samples": 1695,
+        "abstain_samples": 1370,
+        "abstain_rate_pct": 44.7,
+        "coverage_pct": 55.3,
+        "accuracy_on_accepted": 0.8053,
+        "macro_f1_on_accepted": 0.7819
       },
       {
         "threshold": 0.9,
-        "accepted_samples": 1233,
-        "abstain_samples": 1677,
-        "abstain_rate_pct": 57.63,
-        "coverage_pct": 42.37,
-        "accuracy_on_accepted": 0.8532,
-        "macro_f1_on_accepted": 0.8222
+        "accepted_samples": 1247,
+        "abstain_samples": 1818,
+        "abstain_rate_pct": 59.31,
+        "coverage_pct": 40.69,
+        "accuracy_on_accepted": 0.8508,
+        "macro_f1_on_accepted": 0.824
       },
       {
         "threshold": 0.95,
-        "accepted_samples": 955,
-        "abstain_samples": 1955,
-        "abstain_rate_pct": 67.18,
-        "coverage_pct": 32.82,
-        "accuracy_on_accepted": 0.8628,
-        "macro_f1_on_accepted": 0.8293
+        "accepted_samples": 988,
+        "abstain_samples": 2077,
+        "abstain_rate_pct": 67.77,
+        "coverage_pct": 32.23,
+        "accuracy_on_accepted": 0.8644,
+        "macro_f1_on_accepted": 0.8387
       }
     ]
   },
@@ -663,64 +663,64 @@
     "val_sweep": [
       {
         "threshold": 0.0,
-        "accepted_samples": 1455,
+        "accepted_samples": 1532,
         "abstain_samples": 0,
         "abstain_rate_pct": 0.0,
         "coverage_pct": 100.0,
-        "accuracy_on_accepted": 0.8316,
-        "macro_f1_on_accepted": 0.8366
+        "accuracy_on_accepted": 0.857,
+        "macro_f1_on_accepted": 0.8819
       },
       {
         "threshold": 0.5,
-        "accepted_samples": 1246,
-        "abstain_samples": 209,
-        "abstain_rate_pct": 14.36,
-        "coverage_pct": 85.64,
-        "accuracy_on_accepted": 0.8909,
-        "macro_f1_on_accepted": 0.9029
+        "accepted_samples": 1390,
+        "abstain_samples": 142,
+        "abstain_rate_pct": 9.27,
+        "coverage_pct": 90.73,
+        "accuracy_on_accepted": 0.8986,
+        "macro_f1_on_accepted": 0.9281
       },
       {
         "threshold": 0.6,
-        "accepted_samples": 1007,
-        "abstain_samples": 448,
-        "abstain_rate_pct": 30.79,
-        "coverage_pct": 69.21,
-        "accuracy_on_accepted": 0.9335,
-        "macro_f1_on_accepted": 0.9396
+        "accepted_samples": 1219,
+        "abstain_samples": 313,
+        "abstain_rate_pct": 20.43,
+        "coverage_pct": 79.57,
+        "accuracy_on_accepted": 0.9319,
+        "macro_f1_on_accepted": 0.9496
       },
       {
         "threshold": 0.7,
-        "accepted_samples": 739,
-        "abstain_samples": 716,
-        "abstain_rate_pct": 49.21,
-        "coverage_pct": 50.79,
-        "accuracy_on_accepted": 0.9662,
-        "macro_f1_on_accepted": 0.9556
+        "accepted_samples": 1001,
+        "abstain_samples": 531,
+        "abstain_rate_pct": 34.66,
+        "coverage_pct": 65.34,
+        "accuracy_on_accepted": 0.966,
+        "macro_f1_on_accepted": 0.9728
       },
       {
         "threshold": 0.8,
-        "accepted_samples": 417,
-        "abstain_samples": 1038,
-        "abstain_rate_pct": 71.34,
-        "coverage_pct": 28.66,
-        "accuracy_on_accepted": 0.9904,
-        "macro_f1_on_accepted": 0.994
+        "accepted_samples": 694,
+        "abstain_samples": 838,
+        "abstain_rate_pct": 54.7,
+        "coverage_pct": 45.3,
+        "accuracy_on_accepted": 0.9914,
+        "macro_f1_on_accepted": 0.9864
       },
       {
         "threshold": 0.9,
-        "accepted_samples": 130,
-        "abstain_samples": 1325,
-        "abstain_rate_pct": 91.07,
-        "coverage_pct": 8.93,
+        "accepted_samples": 230,
+        "abstain_samples": 1302,
+        "abstain_rate_pct": 84.99,
+        "coverage_pct": 15.01,
         "accuracy_on_accepted": 1.0,
         "macro_f1_on_accepted": 1.0
       },
       {
         "threshold": 0.95,
-        "accepted_samples": 31,
-        "abstain_samples": 1424,
-        "abstain_rate_pct": 97.87,
-        "coverage_pct": 2.13,
+        "accepted_samples": 60,
+        "abstain_samples": 1472,
+        "abstain_rate_pct": 96.08,
+        "coverage_pct": 3.92,
         "accuracy_on_accepted": 1.0,
         "macro_f1_on_accepted": 1.0
       }
@@ -728,66 +728,66 @@
     "test_sweep": [
       {
         "threshold": 0.0,
-        "accepted_samples": 2910,
+        "accepted_samples": 3065,
         "abstain_samples": 0,
         "abstain_rate_pct": 0.0,
         "coverage_pct": 100.0,
-        "accuracy_on_accepted": 0.8388,
-        "macro_f1_on_accepted": 0.8401
+        "accuracy_on_accepted": 0.8538,
+        "macro_f1_on_accepted": 0.8402
       },
       {
         "threshold": 0.5,
-        "accepted_samples": 2477,
-        "abstain_samples": 433,
-        "abstain_rate_pct": 14.88,
-        "coverage_pct": 85.12,
-        "accuracy_on_accepted": 0.889,
-        "macro_f1_on_accepted": 0.8844
+        "accepted_samples": 2744,
+        "abstain_samples": 321,
+        "abstain_rate_pct": 10.47,
+        "coverage_pct": 89.53,
+        "accuracy_on_accepted": 0.8961,
+        "macro_f1_on_accepted": 0.8927
       },
       {
         "threshold": 0.6,
-        "accepted_samples": 1997,
-        "abstain_samples": 913,
-        "abstain_rate_pct": 31.37,
-        "coverage_pct": 68.63,
-        "accuracy_on_accepted": 0.9304,
-        "macro_f1_on_accepted": 0.9165
+        "accepted_samples": 2403,
+        "abstain_samples": 662,
+        "abstain_rate_pct": 21.6,
+        "coverage_pct": 78.4,
+        "accuracy_on_accepted": 0.9272,
+        "macro_f1_on_accepted": 0.9226
       },
       {
         "threshold": 0.7,
-        "accepted_samples": 1473,
-        "abstain_samples": 1437,
-        "abstain_rate_pct": 49.38,
-        "coverage_pct": 50.62,
-        "accuracy_on_accepted": 0.9504,
-        "macro_f1_on_accepted": 0.9491
+        "accepted_samples": 1947,
+        "abstain_samples": 1118,
+        "abstain_rate_pct": 36.48,
+        "coverage_pct": 63.52,
+        "accuracy_on_accepted": 0.961,
+        "macro_f1_on_accepted": 0.9575
       },
       {
         "threshold": 0.8,
-        "accepted_samples": 914,
-        "abstain_samples": 1996,
-        "abstain_rate_pct": 68.59,
-        "coverage_pct": 31.41,
-        "accuracy_on_accepted": 0.9803,
-        "macro_f1_on_accepted": 0.9719
+        "accepted_samples": 1289,
+        "abstain_samples": 1776,
+        "abstain_rate_pct": 57.94,
+        "coverage_pct": 42.06,
+        "accuracy_on_accepted": 0.9845,
+        "macro_f1_on_accepted": 0.981
       },
       {
         "threshold": 0.9,
-        "accepted_samples": 293,
-        "abstain_samples": 2617,
-        "abstain_rate_pct": 89.93,
-        "coverage_pct": 10.07,
-        "accuracy_on_accepted": 0.9966,
-        "macro_f1_on_accepted": 0.9951
+        "accepted_samples": 429,
+        "abstain_samples": 2636,
+        "abstain_rate_pct": 86.0,
+        "coverage_pct": 14.0,
+        "accuracy_on_accepted": 0.9977,
+        "macro_f1_on_accepted": 0.9953
       },
       {
         "threshold": 0.95,
-        "accepted_samples": 82,
-        "abstain_samples": 2828,
-        "abstain_rate_pct": 97.18,
-        "coverage_pct": 2.82,
-        "accuracy_on_accepted": 0.9878,
-        "macro_f1_on_accepted": 0.9735
+        "accepted_samples": 100,
+        "abstain_samples": 2965,
+        "abstain_rate_pct": 96.74,
+        "coverage_pct": 3.26,
+        "accuracy_on_accepted": 1.0,
+        "macro_f1_on_accepted": 1.0
       }
     ]
   },
@@ -795,131 +795,131 @@
     "val_sweep": [
       {
         "threshold": 0.0,
-        "accepted_samples": 1455,
+        "accepted_samples": 1532,
         "abstain_samples": 0,
         "abstain_rate_pct": 0.0,
         "coverage_pct": 100.0,
-        "accuracy_on_accepted": 0.8323,
-        "macro_f1_on_accepted": 0.8264
+        "accuracy_on_accepted": 0.8231,
+        "macro_f1_on_accepted": 0.8408
       },
       {
         "threshold": 0.5,
-        "accepted_samples": 1420,
-        "abstain_samples": 35,
-        "abstain_rate_pct": 2.41,
-        "coverage_pct": 97.59,
-        "accuracy_on_accepted": 0.8415,
-        "macro_f1_on_accepted": 0.8391
+        "accepted_samples": 1469,
+        "abstain_samples": 63,
+        "abstain_rate_pct": 4.11,
+        "coverage_pct": 95.89,
+        "accuracy_on_accepted": 0.8414,
+        "macro_f1_on_accepted": 0.8706
       },
       {
         "threshold": 0.6,
-        "accepted_samples": 1362,
-        "abstain_samples": 93,
-        "abstain_rate_pct": 6.39,
-        "coverage_pct": 93.61,
-        "accuracy_on_accepted": 0.8605,
-        "macro_f1_on_accepted": 0.855
+        "accepted_samples": 1401,
+        "abstain_samples": 131,
+        "abstain_rate_pct": 8.55,
+        "coverage_pct": 91.45,
+        "accuracy_on_accepted": 0.863,
+        "macro_f1_on_accepted": 0.8854
       },
       {
         "threshold": 0.7,
-        "accepted_samples": 1295,
-        "abstain_samples": 160,
-        "abstain_rate_pct": 11.0,
-        "coverage_pct": 89.0,
-        "accuracy_on_accepted": 0.8726,
-        "macro_f1_on_accepted": 0.8684
+        "accepted_samples": 1294,
+        "abstain_samples": 238,
+        "abstain_rate_pct": 15.54,
+        "coverage_pct": 84.46,
+        "accuracy_on_accepted": 0.8872,
+        "macro_f1_on_accepted": 0.907
       },
       {
         "threshold": 0.8,
-        "accepted_samples": 1217,
-        "abstain_samples": 238,
-        "abstain_rate_pct": 16.36,
-        "coverage_pct": 83.64,
-        "accuracy_on_accepted": 0.8924,
-        "macro_f1_on_accepted": 0.8804
+        "accepted_samples": 1197,
+        "abstain_samples": 335,
+        "abstain_rate_pct": 21.87,
+        "coverage_pct": 78.13,
+        "accuracy_on_accepted": 0.9031,
+        "macro_f1_on_accepted": 0.9181
       },
       {
         "threshold": 0.9,
-        "accepted_samples": 1108,
-        "abstain_samples": 347,
-        "abstain_rate_pct": 23.85,
-        "coverage_pct": 76.15,
-        "accuracy_on_accepted": 0.9143,
-        "macro_f1_on_accepted": 0.8945
+        "accepted_samples": 1038,
+        "abstain_samples": 494,
+        "abstain_rate_pct": 32.25,
+        "coverage_pct": 67.75,
+        "accuracy_on_accepted": 0.9297,
+        "macro_f1_on_accepted": 0.9391
       },
       {
         "threshold": 0.95,
-        "accepted_samples": 994,
-        "abstain_samples": 461,
-        "abstain_rate_pct": 31.68,
-        "coverage_pct": 68.32,
-        "accuracy_on_accepted": 0.9235,
-        "macro_f1_on_accepted": 0.8979
+        "accepted_samples": 899,
+        "abstain_samples": 633,
+        "abstain_rate_pct": 41.32,
+        "coverage_pct": 58.68,
+        "accuracy_on_accepted": 0.9455,
+        "macro_f1_on_accepted": 0.9553
       }
     ],
     "test_sweep": [
       {
         "threshold": 0.0,
-        "accepted_samples": 2910,
+        "accepted_samples": 3065,
         "abstain_samples": 0,
         "abstain_rate_pct": 0.0,
         "coverage_pct": 100.0,
-        "accuracy_on_accepted": 0.8378,
-        "macro_f1_on_accepted": 0.8278
+        "accuracy_on_accepted": 0.8104,
+        "macro_f1_on_accepted": 0.7976
       },
       {
         "threshold": 0.5,
-        "accepted_samples": 2849,
-        "abstain_samples": 61,
-        "abstain_rate_pct": 2.1,
-        "coverage_pct": 97.9,
-        "accuracy_on_accepted": 0.8445,
-        "macro_f1_on_accepted": 0.8376
+        "accepted_samples": 2931,
+        "abstain_samples": 134,
+        "abstain_rate_pct": 4.37,
+        "coverage_pct": 95.63,
+        "accuracy_on_accepted": 0.8277,
+        "macro_f1_on_accepted": 0.8283
       },
       {
         "threshold": 0.6,
-        "accepted_samples": 2712,
-        "abstain_samples": 198,
-        "abstain_rate_pct": 6.8,
-        "coverage_pct": 93.2,
-        "accuracy_on_accepted": 0.8658,
-        "macro_f1_on_accepted": 0.8473
+        "accepted_samples": 2772,
+        "abstain_samples": 293,
+        "abstain_rate_pct": 9.56,
+        "coverage_pct": 90.44,
+        "accuracy_on_accepted": 0.8431,
+        "macro_f1_on_accepted": 0.8406
       },
       {
         "threshold": 0.7,
-        "accepted_samples": 2588,
-        "abstain_samples": 322,
-        "abstain_rate_pct": 11.07,
-        "coverage_pct": 88.93,
-        "accuracy_on_accepted": 0.8794,
-        "macro_f1_on_accepted": 0.8562
+        "accepted_samples": 2585,
+        "abstain_samples": 480,
+        "abstain_rate_pct": 15.66,
+        "coverage_pct": 84.34,
+        "accuracy_on_accepted": 0.8665,
+        "macro_f1_on_accepted": 0.8734
       },
       {
         "threshold": 0.8,
-        "accepted_samples": 2438,
-        "abstain_samples": 472,
-        "abstain_rate_pct": 16.22,
-        "coverage_pct": 83.78,
-        "accuracy_on_accepted": 0.8929,
-        "macro_f1_on_accepted": 0.8644
+        "accepted_samples": 2359,
+        "abstain_samples": 706,
+        "abstain_rate_pct": 23.03,
+        "coverage_pct": 76.97,
+        "accuracy_on_accepted": 0.8898,
+        "macro_f1_on_accepted": 0.8904
       },
       {
         "threshold": 0.9,
-        "accepted_samples": 2217,
-        "abstain_samples": 693,
-        "abstain_rate_pct": 23.81,
-        "coverage_pct": 76.19,
-        "accuracy_on_accepted": 0.9089,
-        "macro_f1_on_accepted": 0.8867
+        "accepted_samples": 2016,
+        "abstain_samples": 1049,
+        "abstain_rate_pct": 34.23,
+        "coverage_pct": 65.77,
+        "accuracy_on_accepted": 0.9187,
+        "macro_f1_on_accepted": 0.9145
       },
       {
         "threshold": 0.95,
-        "accepted_samples": 1952,
-        "abstain_samples": 958,
-        "abstain_rate_pct": 32.92,
-        "coverage_pct": 67.08,
-        "accuracy_on_accepted": 0.9237,
-        "macro_f1_on_accepted": 0.8994
+        "accepted_samples": 1720,
+        "abstain_samples": 1345,
+        "abstain_rate_pct": 43.88,
+        "coverage_pct": 56.12,
+        "accuracy_on_accepted": 0.936,
+        "macro_f1_on_accepted": 0.9211
       }
     ]
   }

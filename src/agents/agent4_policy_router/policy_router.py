@@ -3,7 +3,7 @@
 Central deterministic gatekeeper evaluating upstream validation states:
 - RETAKE: Image quality issue (blurry, dark, overexposed, low resolution).
 - REJECT: Outside supported scope (no plant foliage, non-apple crop leaf).
-- REVIEW: Uncertain / borderline species confidence (0.50 <= P < 0.75).
+- REVIEW: Uncertain / borderline species confidence (0.50 <= P < 0.60).
 - PASS: Fully validated apple leaf image ready for ML Core diagnosis.
 """
 
@@ -64,7 +64,7 @@ def run_policy_router(state: AgriGuardState) -> AgriGuardState:
 
     # 5. Borderline species confidence -> REVIEW
     apple_conf = state.get("apple_confidence", 1.0)
-    if 0.50 <= apple_conf < 0.75:
+    if 0.50 <= apple_conf < 0.60:
         return {
             **state,
             "policy_decision": "REVIEW",

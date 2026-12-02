@@ -54,19 +54,31 @@ def run_severity_agent(state: AgriGuardState) -> AgriGuardState:
 
     hsv = cv2.cvtColor(resized, cv2.COLOR_BGR2HSV)
 
-    # 1. Necrotic & dark fungal lesions (Scab, Brown spots, Alternaria, Black rot)
-    necrotic_dark = cv2.inRange(
-        hsv, np.array([0, 0, 0], dtype=np.uint8), np.array([180, 255, 65], dtype=np.uint8)
+    # 1. Necrotic & dark fungal lesions (exclude healthy dark-green shadows H in [34, 95] unless pitch black V <= 30)
+    deep_black_necrosis = cv2.inRange(
+        hsv, np.array([0, 0, 0], dtype=np.uint8), np.array([180, 255, 30], dtype=np.uint8)
     )
+    non_green_dark_low = cv2.inRange(
+        hsv, np.array([0, 0, 0], dtype=np.uint8), np.array([33, 255, 75], dtype=np.uint8)
+    )
+    non_green_dark_high = cv2.inRange(
+        hsv, np.array([96, 0, 0], dtype=np.uint8), np.array([180, 255, 75], dtype=np.uint8)
+    )
+    brown_lesions = cv2.inRange(
+        hsv, np.array([6, 35, 40], dtype=np.uint8), np.array([26, 255, 165], dtype=np.uint8)
+    )
+    necrotic_dark = cv2.bitwise_or(deep_black_necrosis, non_green_dark_low)
+    necrotic_dark = cv2.bitwise_or(necrotic_dark, non_green_dark_high)
+    necrotic_dark = cv2.bitwise_or(necrotic_dark, brown_lesions)
 
     # 2. Orange / reddish rust pustules
     rust_orange = cv2.inRange(
-        hsv, np.array([5, 70, 65], dtype=np.uint8), np.array([22, 255, 220], dtype=np.uint8)
+        hsv, np.array([4, 60, 65], dtype=np.uint8), np.array([25, 255, 235], dtype=np.uint8)
     )
 
     # 3. Chlorotic lesions & yellow halo tissue
     chlorotic_halo = cv2.inRange(
-        hsv, np.array([23, 120, 80], dtype=np.uint8), np.array([32, 255, 255], dtype=np.uint8)
+        hsv, np.array([23, 110, 85], dtype=np.uint8), np.array([32, 255, 255], dtype=np.uint8)
     )
 
     # 4. Powdery mildew white fungal mycelium

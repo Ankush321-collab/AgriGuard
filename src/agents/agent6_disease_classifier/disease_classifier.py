@@ -49,33 +49,33 @@ def run_disease_classifier(state: AgriGuardState) -> AgriGuardState:
     if res_voting is None and res_lgbm is None:
         raise RuntimeError(f"Unable to load trained models from models/ to classify {img_path}")
 
-    # Determine final prediction
+    # Determine final prediction via weighted soft-probability consensus
     if res_voting and res_lgbm:
         pred_v = res_voting["class_name"]
         conf_v = float(res_voting.get("confidence", 0.0))
         pred_l = res_lgbm["class_name"]
         conf_l = float(res_lgbm.get("confidence", 0.0))
 
+        # Combine probability distributions (LightGBM weighted higher for superior test accuracy & ECE)
+        probs_v = res_voting.get("class_probabilities", {})
+        probs_l = res_lgbm.get("class_probabilities", {})
+        all_classes = set(list(probs_v.keys()) + list(probs_l.keys()))
+        combined_probs = {
+            c: float(0.60 * probs_l.get(c, 0.0) + 0.40 * probs_v.get(c, 0.0))
+            for c in all_classes
+        }
+
         if pred_v == pred_l:
             disease_name = pred_v
             confidence = max(conf_v, conf_l)
             model_used = "Voting Ensemble & LightGBM Consensus (848 Features)"
-        elif conf_l > conf_v and conf_l > 0.80:
-            disease_name = pred_l
-            confidence = conf_l
-            model_used = f"LightGBM ({conf_l*100:.1f}%) [Voting: {pred_v} ({conf_v*100:.1f}%)]"
         else:
-            disease_name = pred_v
-            confidence = conf_v
-            model_used = f"Voting Ensemble ({conf_v*100:.1f}%) [LightGBM: {pred_l} ({conf_l*100:.1f}%)]"
-
-        # Combine probability distributions
-        probs_v = res_voting.get("class_probabilities", {})
-        probs_l = res_lgbm.get("class_probabilities", {})
-        all_classes = set(list(probs_v.keys()) + list(probs_l.keys()))
-        combined_probs = {}
-        for c in all_classes:
-            combined_probs[c] = float((probs_v.get(c, 0.0) + probs_l.get(c, 0.0)) / 2.0)
+            disease_name = max(combined_probs, key=combined_probs.get)
+            confidence = float(combined_probs[disease_name])
+            model_used = (
+                f"Soft Consensus ({disease_name}: {confidence*100:.1f}%) "
+                f"[LightGBM: {pred_l} ({conf_l*100:.1f}%), Voting: {pred_v} ({conf_v*100:.1f}%)]"
+            )
     elif res_lgbm:
         disease_name = res_lgbm["class_name"]
         confidence = float(res_lgbm.get("confidence", 0.88))

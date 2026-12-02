@@ -59,7 +59,7 @@ def audit_and_deduplicate(
     print("Auditing dataset for duplicates...", flush=True)
     hash_to_indices = defaultdict(list)
     for idx in range(len(paths)):
-        feat_hash = hashlib.md5(features[idx].tobytes()).hexdigest()
+        feat_hash = hashlib.md5(np.round(features[idx], 4).tobytes()).hexdigest()
         hash_to_indices[feat_hash].append(idx)
 
     dup_clusters = [idxs for idxs in hash_to_indices.values() if len(idxs) > 1]
@@ -385,12 +385,25 @@ def save_reproducible_bundle(
     except Exception:
         pass
 
+    selected_dim = 848
+    pruned_count = 0
+    scaler_file = models_dir / "scaler.joblib"
+    if scaler_file.is_file():
+        try:
+            loaded_scaler = joblib.load(scaler_file)
+            if hasattr(loaded_scaler, "named_steps") and "selector" in loaded_scaler.named_steps:
+                support = loaded_scaler.named_steps["selector"].get_support()
+                selected_dim = int(np.sum(support))
+                pruned_count = int(len(support) - selected_dim)
+        except Exception:
+            pass
+
     bundle_metadata = {
         "project": "AgriGuard-ML",
         "feature_pipeline_version": FEATURE_PIPELINE_VERSION,
         "feature_dimension": 848,
-        "selected_feature_dimension": 791,
-        "pruned_features_count": 57,
+        "selected_feature_dimension": selected_dim,
+        "pruned_features_count": pruned_count,
         "primary_model_name": selected_model_name,
         "primary_model_file": f"{selected_model_name}.joblib",
         "scaler_file": "scaler.joblib",

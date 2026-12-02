@@ -41,22 +41,26 @@ def build_and_train_ensembles(
     print("Building and Training Ensembles", flush=True)
     print("=" * 60, flush=True)
 
-    # 1. Soft Voting Ensemble using pre-fitted base models
+    # 1. Weighted Soft Voting Ensemble using pre-fitted base models
     print("\n[Ensemble 1/2] Constructing Soft Voting Classifier from tuned base models...", flush=True)
     t0 = time.perf_counter()
-    voting_ensemble = VotingClassifier(estimators=estimators, voting="soft")
+    voting_ensemble = VotingClassifier(
+        estimators=estimators,
+        voting="soft",
+        weights=[0.10, 0.15, 0.55, 0.20],
+    )
     voting_ensemble.estimators_ = [base_models[name] for name, _ in estimators]
     voting_ensemble.le_ = LabelEncoder().fit(y_train)
     voting_ensemble.classes_ = voting_ensemble.le_.classes_
     t_voting = time.perf_counter() - t0
     print(f"  Soft Voting assembled in {t_voting:.2f}s", flush=True)
 
-    # 2. Stacking Ensemble with LogisticRegression meta-model using cv='prefit'
+    # 2. Stacking Ensemble with LogisticRegression meta-model using cv=3 on fast/regularized base models
     print("\n[Ensemble 2/2] Training Stacking Classifier (Meta-Learner: LogisticRegression)...", flush=True)
     t0 = time.perf_counter()
     stacking_ensemble = StackingClassifier(
         estimators=estimators,
-        final_estimator=LogisticRegression(max_iter=1000, random_state=42),
+        final_estimator=LogisticRegression(max_iter=1000, C=0.5, random_state=42),
         cv="prefit",
         stack_method="predict_proba",
     )

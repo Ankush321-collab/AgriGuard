@@ -80,7 +80,7 @@ def run_quality_agent(state: AgriGuardState) -> AgriGuardState:
             "execution_trace": trace,
         }
 
-    if mean_brightness > 225.0:
+    if mean_brightness > 245.0:
         return {
             **state,
             "image_bgr": img,
@@ -88,7 +88,7 @@ def run_quality_agent(state: AgriGuardState) -> AgriGuardState:
             "resolution": [w, h],
             "blur_score": laplacian_var,
             "brightness": mean_brightness,
-            "quality_reason": f"Image has harsh glare/overexposure (brightness: {mean_brightness:.1f} > 225.0).",
+            "quality_reason": f"Image has harsh glare/overexposure (brightness: {mean_brightness:.1f} > 245.0).",
             "execution_trace": trace,
         }
 

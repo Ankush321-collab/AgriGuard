@@ -14,11 +14,33 @@ from sklearn.pipeline import Pipeline
 from step1_feature_extraction import image_features
 
 
+_JOBLIB_CACHE: dict[tuple[str, int], Any] = {}
+_LABELS_CACHE: dict[tuple[str, int], list[str]] = {}
+
+
+def _load_cached_joblib(artifact_path: Path) -> Any:
+    """Load a joblib artifact once per process unless its file mtime changes."""
+    resolved = str(artifact_path.resolve())
+    mtime = artifact_path.stat().st_mtime_ns
+    key = (resolved, mtime)
+    if key not in _JOBLIB_CACHE:
+        _JOBLIB_CACHE[key] = joblib.load(artifact_path)
+    return _JOBLIB_CACHE[key]
+
+
 def load_class_names(labels_path: Path) -> list[str]:
     """Load class names from labels HDF5 or default AppleLeaf9 classes."""
     if labels_path.is_file():
-        with h5py.File(labels_path, "r") as file:
-            return [name.decode() if isinstance(name, bytes) else str(name) for name in file["class_names"][:]]
+        resolved = str(labels_path.resolve())
+        mtime = labels_path.stat().st_mtime_ns
+        key = (resolved, mtime)
+        if key not in _LABELS_CACHE:
+            with h5py.File(labels_path, "r") as file:
+                _LABELS_CACHE[key] = [
+                    name.decode() if isinstance(name, bytes) else str(name)
+                    for name in file["class_names"][:]
+                ]
+        return _LABELS_CACHE[key]
     return [
         "Alternaria leaf spot",
         "Brown spot",
@@ -53,19 +75,19 @@ def predict_disease(
         else:
             raise FileNotFoundError(f"Model file not found: {model_path}")
 
-    model = joblib.load(model_path)
+    model = _load_cached_joblib(model_path)
     feat_2d = features.reshape(1, -1)
 
     # Scale/preprocess features if model is not already an end-to-end Pipeline
     is_pipeline = isinstance(model, Pipeline)
     if not is_pipeline and scaler_path.is_file():
-        scaler = joblib.load(scaler_path)
+        scaler = _load_cached_joblib(scaler_path)
         # Check if standalone feature selector exists and scaler expects pruned dimension
         selector_path = model_path.parent / "feature_selector.joblib"
         if not hasattr(scaler, "steps") and selector_path.is_file():
             scaler_dim = getattr(scaler, "n_features_in_", None)
             if scaler_dim is not None and scaler_dim != feat_2d.shape[1]:
-                selector = joblib.load(selector_path)
+                selector = _load_cached_joblib(selector_path)
                 feat_2d = selector.transform(feat_2d)
         feat_input = scaler.transform(feat_2d)
     else:
